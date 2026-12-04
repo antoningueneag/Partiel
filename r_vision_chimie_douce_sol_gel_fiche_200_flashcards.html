@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chimie Douce & Procédés Sol-Gel — Fiche Exhaustive & 200 Flashcards (ENSCM)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Styles complémentaires pour le flip 3D des flashcards et l'impression */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .formula {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- BARRE DE NAVIGATION SUPÉRIEURE -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-600 flex items-center justify-center text-white font-bold shadow-sm">
+          SG
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Chimie Douce & Procédés Sol-Gel
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            UE 7.2 — Élaboration des matériaux inorganiques (ENSCM • S. Cerneaux)
+          </p>
+        </div>
+      </div>
+
+      <!-- Sélecteur principal : Fiche vs 200 Flashcards -->
+      <nav class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+        <button id="tab-fiche" onclick="switchMainTab('fiche')"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-sm">
+          📘 Fiche Exhaustive
+        </button>
+        <button id="tab-flashcards" onclick="switchMainTab('flashcards')"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          🗂️ 200 Flashcards
+        </button>
+      </nav>
+
+      <!-- Actions globales : Recherche / Impression / Thème -->
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" title="Imprimer / Exporter en PDF"
+          class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition">
+          🖨️ PDF
+        </button>
+        <button id="theme-toggle" onclick="toggleTheme()" title="Basculer thème clair/sombre"
+          class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition">
+          🌙 / ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 1 : FICHE DE RÉVISION EXHAUSTIVE & VISUELLE                       -->
+  <!-- ===================================================================== -->
+  <main id="view-fiche" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Sommaire latéral fixe sur grand écran -->
+      <aside class="lg:col-span-3 no-print">
+        <div class="sticky top-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+          <div>
+            <label for="fiche-search" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Filtrer la fiche
+            </label>
+            <input id="fiche-search" type="text" oninput="filterFiche(this.value)"
+              placeholder="Ex: Smoluchowski, PCN, aérogel, Stöber..."
+              class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Plan du cours</p>
+            <ul class="space-y-1 text-sm">
+              <li><a href="#sec-1" class="block px-3 py-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 font-medium">I. Hautes T°C vs Chimie Douce</a></li>
+              <li><a href="#sec-2" class="block px-3 py-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 font-medium">II. Définitions & États Sol-Gel</a></li>
+              <li><a href="#sec-3" class="block px-3 py-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 font-medium">III. Voie Colloïdale (D.S.C.)</a></li>
+              <li><a href="#sec-4" class="block px-3 py-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 font-medium">IV. Voie Polymérique (P.E.M.)</a></li>
+              <li><a href="#sec-5" class="block px-3 py-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 font-medium">V. Mise en forme & Séchage</a></li>
+              <li><a href="#sec-6" class="block px-3 py-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 font-medium">VI. Intercalation & Hydrothermale</a></li>
+              <li><a href="#sec-7" class="block px-3 py-1.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 font-semibold">⚠️ VII. Pièges Partiels ENSCM</a></li>
+            </ul>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="switchMainTab('flashcards')"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition">
+              Passer aux 200 Flashcards →
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenu principal de la fiche -->
+      <div id="fiche-content" class="lg:col-span-9 space-y-8">
+
+        <!-- SECTION I -->
+        <section id="sec-1" class="fiche-block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 class="text-xl font-bold text-teal-700 dark:text-teal-400">I. Chimie des Hautes Températures vs Chimie Douce</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Introduction</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 uppercase text-xs">
+                <tr>
+                  <th class="px-4 py-3">Critère</th>
+                  <th class="px-4 py-3">Chimie traditionnelle du solide</th>
+                  <th class="px-4 py-3">Chimie douce (Sol-Gel, Intercalation, Hydrothermale)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="px-4 py-3 font-semibold">Température</td>
+                  <td class="px-4 py-3">Élevée : <span class="formula">T &gt; 1200–1500 °C</span> (ex. <span class="formula">MgO + Al₂O₃ → MgAl₂O₄</span> sur plusieurs jours à 1500 °C).</td>
+                  <td class="px-4 py-3">Basse : <span class="formula">T_ambiante &lt; 300 °C</span> (max ~350 °C en hydrothermale).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">Contrôle & Cinétique</td>
+                  <td class="px-4 py-3">Contrôle <strong>thermodynamique</strong> (obtention de la phase la plus stable). Réactions lentes limitées par la faible diffusion atomique dans le solide.</td>
+                  <td class="px-4 py-3">Contrôle <strong>cinétique</strong> en solution. Assemblage maîtrisé à l'échelle moléculaire (précurseurs, pH, catalyseurs, chélatants).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">Exemples historiques / naturels</td>
+                  <td class="px-4 py-3">
+                    • <strong>Porcelaine chinoise :</strong> frittage à <span class="formula">T &gt; 1200 °C</span> (kaolin 30–60 %, quartz, feldspath, <span class="formula">Fe₂O₃ &lt; 2 %</span>).<br/>
+                    • <strong>Verre :</strong> fusion (800–1400 °C), affinage (1450–1530 °C), braise (1530 °C). Oxydes formateurs (<span class="formula">SiO₂, B₂O₃, P₂O₅</span>), modificateurs (<span class="formula">Na₂O, K₂O, MgO</span>), stabilisants (<span class="formula">CaO, ZnO, Fe₂O₃, PbO</span>).
+                  </td>
+                  <td class="px-4 py-3">
+                    • <strong>Bio-inspiration :</strong> diatomées (plancton marin synthétisant un exosquelette complexe de silice hydratée <span class="formula">SiO₂·nH₂O</span> à température ambiante : protection, transparence, porosité).<br/>
+                    • <strong>Matériaux avancés :</strong> nanomatériaux, aérogels, hybrides organiques-inorganiques, couches minces, membranes.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION II -->
+        <section id="sec-2" class="fiche-block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 class="text-xl font-bold text-teal-700 dark:text-teal-400">II. Définitions Fondamentales & États Sol-Gel</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Concepts Clés</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Colloïde & Sol (Solution colloïdale)</h3>
+              <ul class="text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <li>• <strong>Colloïde :</strong> particule solide de taille comprise entre <strong>1 nm et 500 nm</strong>.</li>
+                <li>• <strong>Sol :</strong> suspension stable de particules colloïdales dans un solvant (du <em>solide</em> dispersé dans du <em>liquide</em>).</li>
+                <li>• <strong>Sol stable :</strong> <span class="font-semibold text-emerald-600 dark:text-emerald-400">Mouvement brownien &gt; Gravitation</span> (collisions thermiques empêchent la sédimentation).</li>
+                <li>• <strong>Sol instable / Précipité :</strong> <span class="font-semibold text-rose-600 dark:text-rose-400">Mouvement brownien &lt; Gravitation</span> → agglomération de grosses particules, floculation et sédimentation/décantation.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Gel Physique vs Gel Chimique</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Un <strong>gel</strong> est un réseau solide rigide 3D emprisonnant le solvant qui paraît monophasé (du <em>liquide</em> dans du <em>solide</em> : <em>hydrogel</em> dans l'eau, <em>alcogel</em> dans l'alcool).</p>
+              <ul class="text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <li>• <strong>Gel physique (voie D.S.C.) :</strong> maintenu par des <strong>interactions faibles de Van der Waals</strong>. Il est <strong>réversible</strong> et <strong>thixotrope</strong> (redevient un sol fluide sous agitation mécanique).</li>
+                <li>• <strong>Gel chimique (voie P.E.M.) :</strong> réseau polymérique maintenu par des <strong>liaisons covalentes</strong> (enchaînement d'oxopolymères). Il est <strong>irréversible</strong> et <strong>non thixotrope</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tableau comparatif DSC vs PEM -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5">Paramètre</th>
+                  <th class="px-4 py-2.5">Voie Colloïdale (D.S.C.)</th>
+                  <th class="px-4 py-2.5">Voie Polymérique (P.E.M.)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold">Précurseurs</td>
+                  <td class="px-4 py-2.5">Sels minéraux (<span class="formula">Mⁿ⁺, X⁻</span>), oxydes hydratés</td>
+                  <td class="px-4 py-2.5">Alcoxydes métalliques <span class="formula">M(OR)ₙ</span> (ou <span class="formula">ClₓM(OR)ₙ₋ₓ</span>)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold">Milieu réactionnel</td>
+                  <td class="px-4 py-2.5">Solution <strong>aqueuse</strong> + électrolyte (peptisation)</td>
+                  <td class="px-4 py-2.5">Solvant <strong>non aqueux</strong> (<span class="formula">R-OH</span>) + eau + catalyseur / chélatant</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold">Intermédiaires</td>
+                  <td class="px-4 py-2.5">Sol colloïdal → Gel physique réversible (thixotrope)</td>
+                  <td class="px-4 py-2.5">Sol polymérique → Gel chimique irréversible (covalent)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold">Produit final</td>
+                  <td class="px-4 py-2.5" colspan="2">Après mise en forme, séchage et éventuelle calcination : matériau solide inorganique ou hybride (poudre, film, fibre, monolithe, membrane).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION III -->
+        <section id="sec-3" class="fiche-block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 class="text-xl font-bold text-teal-700 dark:text-teal-400">III. Voie Colloïdale : Déstabilisation d'une Solution Colloïdale (D.S.C.)</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Milieu Aqueux</span>
+          </div>
+
+          <!-- 3.1 Eau, solvatation, caractère acide/basique/amphotère -->
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">1. L'eau comme solvant & Comportement des espèces en solution</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              L'eau possède un <strong>moment dipolaire élevé</strong> (<span class="formula">μ = 1,84 D</span> → fort pouvoir <em>solvatant</em>) et une <strong>constante diélectrique élevée</strong> (<span class="formula">ε = 78,5</span> → fort pouvoir <em>dissociant</em>). La solvatation <span class="formula">Mᶻ⁺ + n H₂O → [M(H₂O)ₙ]ᶻ⁺</span> augmente avec le <strong>Pouvoir Polarisant</strong> :
+              <span class="inline-block px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950 font-mono font-semibold text-teal-700 dark:text-teal-300">PP = z / r²</span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+                <p class="font-bold text-blue-800 dark:text-blue-300">Espèces AQUO (Basique)</p>
+                <p class="text-xs mt-1">Faible charge <span class="formula">z</span>, faible polarisation de O. Oxydes ioniques, alcalins, alcalino-terreux, métaux de transition à bas degré d'oxydation : <span class="formula">[Li(OH₂)₄]⁺</span>, <span class="formula">[M(OH₂)₆]²⁺</span>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900">
+                <p class="font-bold text-purple-800 dark:text-purple-300">Espèces AMPHOTÈRES</p>
+                <p class="text-xs mt-1">Oxydes à degrés d'oxydation intermédiaires / multiples : <span class="formula">Al₂O₃, TiO₂, SiO₂, ZrO₂, V₂O₅, Cr₂O₇</span>. Surface <span class="formula">M-OH</span> réagissant avec <span class="formula">H₃O⁺</span> et <span class="formula">OH⁻</span>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+                <p class="font-bold text-rose-800 dark:text-rose-300">Espèces OXO (Acide)</p>
+                <p class="text-xs mt-1">Forte charge (<span class="formula">z = 4 à 8</span>), forte polarisation de O. Oxydes covalents anioniques : <span class="formula">SO₃ + H₂O → SO₄²⁻ + 2H⁺</span>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.2 Peptisation, PCN, Double couche électrique & Smoluchowski -->
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">2. Peptisation, PCN, Double Couche Électrique & Relation de Smoluchowski</h3>
+            <ul class="text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>• <strong>Peptisation :</strong> dispersion d'un précipité ou d'un oxyde hydraté en un <strong>sol colloïdal stable</strong> par ajout d'un électrolyte (acide, base ou sel) qui crée des <strong>charges de surface</strong> et donc des <strong>répulsions électrostatiques</strong> (théorie <strong>D.L.V.O.</strong> : Derjaguin, Landau, Verwey, Overbeek).</li>
+              <li>• <strong>Point de Charge Nulle (P.C.N.) :</strong> pH pour lequel la densité de charge de surface intrinsèque de l'oxyde est nulle (<span class="formula">σ₀ = 0</span>).
+                <br/><span class="font-semibold">Règle fondamentale :</span> si <span class="formula">pH &lt; PCN</span> → surface chargée <strong>positivement (<span class="formula">M-OH₂⁺</span>)</strong> ; si <span class="formula">pH &gt; PCN</span> → surface chargée <strong>négativement (<span class="formula">M-O⁻</span>)</strong>.
+                <br/><span class="text-xs font-mono text-slate-500">Valeurs repères de PCN : MgO ≈ 12 | Al₂O₃ ≈ 9 | TiO₂ ≈ 6 | SiO₂ ≈ 2,5 – 3.</span>
+              </li>
+              <li>• <strong>Point Isoélectrique (P.I.E.) :</strong> pH pour lequel le <strong>potentiel zêta est nul (<span class="formula">ζ = 0</span>)</strong> (compensation exacte des charges positives et négatives au plan de cisaillement). Les répulsions disparaissent → <strong>floculation / agrégation maximale</strong>, gélification impossible.</li>
+              <li>• <strong>Relation de Smoluchowski :</strong> relie la mobilité électrophorétique <span class="formula">μₑ</span> au potentiel zêta <span class="formula">ζ</span> :
+                <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 font-mono font-semibold text-indigo-700 dark:text-indigo-300">μₑ = v / E = (ζ · ε) / η</span>
+                (avec <span class="formula">v</span> vitesse des particules, <span class="formula">E</span> champ électrique, <span class="formula">ε</span> permittivité diélectrique, <span class="formula">η</span> viscosité du milieu).
+              </li>
+            </ul>
+
+            <!-- SVG 1 : Double couche électrique + Courbe mobilité électrophorétique -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 print-break-inside-avoid">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <p class="text-xs font-bold uppercase tracking-wider text-center text-slate-500 mb-2">Schéma 1 : Modèle de la Double Couche Électrique</p>
+                <svg viewBox="0 0 380 210" class="w-full h-auto">
+                  <!-- Surface colloïde -->
+                  <rect x="10" y="15" width="45" height="155" rx="4" fill="#334155" />
+                  <text x="32" y="95" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-90 32 95)">COLLOÏDE (-)</text>
+                  <!-- Charges surface -->
+                  <circle cx="63" cy="35" r="7" fill="#ef4444"/><text x="63" y="38" fill="#fff" font-size="10" text-anchor="middle">-</text>
+                  <circle cx="63" cy="65" r="7" fill="#ef4444"/><text x="63" y="68" fill="#fff" font-size="10" text-anchor="middle">-</text>
+                  <circle cx="63" cy="95" r="7" fill="#ef4444"/><text x="63" y="98" fill="#fff" font-size="10" text-anchor="middle">-</text>
+                  <circle cx="63" cy="125" r="7" fill="#ef4444"/><text x="63" y="128" fill="#fff" font-size="10" text-anchor="middle">-</text>
+                  <circle cx="63" cy="155" r="7" fill="#ef4444"/><text x="63" y="158" fill="#fff" font-size="10" text-anchor="middle">-</text>
+                  <!-- Couche compacte (Stern) -->
+                  <rect x="75" y="15" width="40" height="155" fill="#0d9488" fill-opacity="0.12" />
+                  <line x1="115" y1="15" x2="115" y2="175" stroke="#0d9488" stroke-dasharray="4 3" stroke-width="1.5" />
+                  <circle cx="95" cy="40" r="7" fill="#3b82f6"/><text x="95" y="43" fill="#fff" font-size="10" text-anchor="middle">+</text>
+                  <circle cx="95" cy="75" r="7" fill="#3b82f6"/><text x="95" y="78" fill="#fff" font-size="10" text-anchor="middle">+</text>
+                  <circle cx="95" cy="110" r="7" fill="#3b82f6"/><text x="95" y="113" fill="#fff" font-size="10" text-anchor="middle">+</text>
+                  <circle cx="95" cy="145" r="7" fill="#3b82f6"/><text x="95" y="148" fill="#fff" font-size="10" text-anchor="middle">+</text>
+                  <!-- Plan de cisaillement (PEH / potentiel zêta) -->
+                  <line x1="145" y1="15" x2="145" y2="175" stroke="#f59e0b" stroke-width="2" />
+                  <text x="145" y="12" fill="#d97706" font-size="9" font-weight="bold" text-anchor="middle">Plan cisaillement (ζ)</text>
+                  <!-- Couche diffuse -->
+                  <rect x="115" y="15" width="245" height="155" fill="#6366f1" fill-opacity="0.06" />
+                  <circle cx="132" cy="55" r="6" fill="#3b82f6"/><text x="132" y="58" fill="#fff" font-size="9" text-anchor="middle">+</text>
+                  <circle cx="165" cy="35" r="6" fill="#3b82f6"/><text x="165" y="38" fill="#fff" font-size="9" text-anchor="middle">+</text>
+                  <circle cx="195" cy="80" r="6" fill="#ef4444"/><text x="195" y="83" fill="#fff" font-size="9" text-anchor="middle">-</text>
+                  <circle cx="170" cy="125" r="6" fill="#3b82f6"/><text x="170" y="128" fill="#fff" font-size="9" text-anchor="middle">+</text>
+                  <circle cx="240" cy="50" r="6" fill="#ef4444"/><text x="240" y="53" fill="#fff" font-size="9" text-anchor="middle">-</text>
+                  <circle cx="265" cy="105" r="6" fill="#3b82f6"/><text x="265" y="108" fill="#fff" font-size="9" text-anchor="middle">+</text>
+                  <circle cx="315" cy="65" r="6" fill="#3b82f6"/><text x="315" y="68" fill="#fff" font-size="9" text-anchor="middle">+</text>
+                  <circle cx="320" cy="130" r="6" fill="#ef4444"/><text x="320" y="133" fill="#fff" font-size="9" text-anchor="middle">-</text>
+                  <!-- Courbe de potentiel -->
+                  <path d="M 55 155 L 115 115 Q 190 95, 355 92" fill="none" stroke="#10b981" stroke-width="2.5" />
+                  <text x="62" y="170" fill="#10b981" font-size="9" font-weight="bold">ψ₀</text>
+                  <text x="150" y="112" fill="#d97706" font-size="9" font-weight="bold">ζ (Zêta)</text>
+                  <!-- Légendes bas -->
+                  <text x="85" y="192" fill="#0d9488" font-size="9" font-weight="bold" text-anchor="middle">Couche dense</text>
+                  <text x="235" y="192" fill="#6366f1" font-size="9" font-weight="bold" text-anchor="middle">Couche diffuse</text>
+                </svg>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <p class="text-xs font-bold uppercase tracking-wider text-center text-slate-500 mb-2">Schéma 2 : Mobilité μₑ / Potentiel ζ en fonction du pH</p>
+                <svg viewBox="0 0 380 210" class="w-full h-auto">
+                  <!-- Axes -->
+                  <line x1="45" y1="20" x2="45" y2="180" stroke="#64748b" stroke-width="1.5" />
+                  <line x1="45" y1="100" x2="360" y2="100" stroke="#64748b" stroke-width="1.5" />
+                  <text x="18" y="30" fill="#3b82f6" font-size="10" font-weight="bold">+μₑ</text>
+                  <text x="18" y="175" fill="#ef4444" font-size="10" font-weight="bold">-μₑ</text>
+                  <text x="350" y="92" fill="#64748b" font-size="10" font-weight="bold">pH</text>
+                  <!-- Zone instable PIE -->
+                  <rect x="165" y="72" width="70" height="56" rx="6" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-dasharray="3 2" />
+                  <text x="200" y="65" fill="#d97706" font-size="9" font-weight="bold" text-anchor="middle">Zone instable (Floculation)</text>
+                  <!-- Courbe sigmoïde -->
+                  <path d="M 60 35 C 120 35, 165 65, 200 100 C 235 135, 280 165, 345 165" fill="none" stroke="#0d9488" stroke-width="3" />
+                  <!-- Point PIE -->
+                  <circle cx="200" cy="100" r="5" fill="#ef4444" />
+                  <text x="200" y="142" fill="#ef4444" font-size="10" font-weight="bold" text-anchor="middle">P.I.E. (ζ = 0)</text>
+                  <!-- Zones stables -->
+                  <text x="105" y="55" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Sol stable (+)</text>
+                  <text x="295" y="150" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Sol stable (-)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.3 Hydrolyse, Diagramme z-pH, Olation / Oxolation & Charges partielles -->
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">3. Hydrolyse, Condensation (Olation / Oxolation) & Modèle des Charges Partielles</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              Équilibre d'hydrolyse d'un cation solvaté de coordinance <span class="formula">N</span> et de charge <span class="formula">z</span> :
+              <span class="block my-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs sm:text-sm">
+                [M(H₂O)ₙ]ᶻ⁺ + h H₂O ⇌ [M(OH)ₕ(H₂O)ₙ₋ₕ]⁽ᶻ⁻ʰ⁾⁺ + h H₃O⁺
+              </span>
+              Selon le taux d'hydrolyse <span class="formula">h</span> : <span class="formula">h = 0</span> (<strong>AQUO</strong>), <span class="formula">0 &lt; h &lt; N</span> (<strong>AQUO-HYDROXO</strong>), <span class="formula">h = N</span> (<strong>HYDROXO</strong>), <span class="formula">N &lt; h &lt; 2N</span> (<strong>OXO-HYDROXO</strong>), <span class="formula">h = 2N</span> (<strong>OXO</strong>).
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900">
+                  <p class="font-bold text-teal-800 dark:text-teal-300">Condition indispensable de condensation en milieu aqueux :</p>
+                  <p class="text-xs mt-1">La présence d'au moins un groupement <strong>HYDROXO (<span class="formula">-OH</span>)</strong> est obligatoire (obtenu en ajoutant une base à un complexe aquo, ou un acide à un complexe oxo).</p>
+                </div>
+                <ul class="space-y-1.5 text-xs sm:text-sm">
+                  <li>• <strong>Olation (<span class="formula">SN1</span>) :</strong> <span class="formula">M-OH + M-OH₂ → M-OH-M + H₂O</span>. Formation de ponts <strong>« ol »</strong> (<span class="formula">μ₂-OH</span> par sommet, <span class="formula">2-μ₂-OH</span> par arête, <span class="formula">3-μ₂-OH</span> par face [rare], <span class="formula">μ₃-OH</span> entre 3 polyèdres [fréquent]). Ex. : polycation de Keggin <span class="formula">[Al₁₃O₄(OH)₂₄(H₂O)₁₂]⁷⁺</span>.</li>
+                  <li>• <strong>Oxolation (<span class="formula">SN2</span>) :</strong> <span class="formula">M-OH + HO-M → M-O-M + H₂O</span>. Formation de ponts <strong>« oxo »</strong>. Ex. : polyvanadates par acidification (<span class="formula">VO₄³⁻ → V₂O₇⁴⁻ → V₄O₁₂⁴⁻ → décavanadate [H₂V₁₀O₂₈]⁴⁻</span> à pH 3).</li>
+                </ul>
+              </div>
+
+              <!-- SVG 3 : Diagramme Charge z - pH -->
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 print-break-inside-avoid">
+                <p class="text-xs font-bold uppercase tracking-wider text-center text-slate-500 mb-2">Schéma 3 : Diagramme Charge (z) – pH</p>
+                <svg viewBox="0 0 360 200" class="w-full h-auto">
+                  <!-- Zones colorées -->
+                  <polygon points="50,170 50,95 250,170" fill="#3b82f6" fill-opacity="0.22" />
+                  <polygon points="50,95 50,35 330,130 330,170 250,170" fill="#10b981" fill-opacity="0.25" />
+                  <polygon points="50,35 50,20 330,20 330,130" fill="#ef4444" fill-opacity="0.22" />
+                  <!-- Axes -->
+                  <line x1="50" y1="20" x2="50" y2="170" stroke="#64748b" stroke-width="1.5" />
+                  <line x1="50" y1="170" x2="335" y2="170" stroke="#64748b" stroke-width="1.5" />
+                  <!-- Frontières -->
+                  <line x1="50" y1="95" x2="250" y2="170" stroke="#2563eb" stroke-width="2" />
+                  <line x1="50" y1="35" x2="330" y2="130" stroke="#dc2626" stroke-width="2" />
+                  <!-- Labels -->
+                  <text x="115" y="152" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">Zone AQUO (H₂O)</text>
+                  <text x="195" y="112" fill="#047857" font-size="11" font-weight="bold" text-anchor="middle">Zone HYDROXO (OH⁻)</text>
+                  <text x="235" y="55" fill="#b91c1c" font-size="11" font-weight="bold" text-anchor="middle">Zone OXO (O²⁻)</text>
+                  <text x="25" y="95" fill="#64748b" font-size="11" font-weight="bold" text-anchor="middle" transform="rotate(-90 25 95)">Charge z (Dox)</text>
+                  <text x="50" y="186" fill="#64748b" font-size="10" text-anchor="middle">0</text>
+                  <text x="190" y="186" fill="#64748b" font-size="10" text-anchor="middle">7</text>
+                  <text x="330" y="186" fill="#64748b" font-size="10" text-anchor="middle">14 (pH)</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Modèle des charges partielles -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5">
+              <p class="font-bold text-slate-900 dark:text-white">Modèle des charges partielles (Principe d'égalisation des électronégativités de Sanderson/Livage) :</p>
+              <p>
+                Électronégativité moyenne : <span class="formula font-semibold">χ = ( Σ√χᵢ* + 1,36·z ) / Σ(1 / √χᵢ*)</span> &nbsp;|&nbsp;
+                Charge partielle de l'atome <span class="formula">i</span> : <span class="formula font-semibold">δᵢ = (χ − χᵢ*) / (1,36·√χᵢ*)</span> (avec dureté <span class="formula">ηᵢ* = 1,36√χᵢ*</span>).
+              </p>
+              <p>
+                <strong>Prévision de la stabilité des hydroxydes :</strong>
+                si <span class="formula text-emerald-600 dark:text-emerald-400 font-bold">δ(H₂O) &lt; 0</span> → hydroxyde stable (ex. <span class="formula">Mn(OH)₂, Fe(OH)₂</span>) ;
+                si <span class="formula text-rose-600 dark:text-rose-400 font-bold">δ(H₂O) &gt; 0</span> → hydroxyde instable, élimination d'eau spontanée vers des <strong>oxy-hydroxydes ou oxydes</strong> (ex. <span class="formula">FeO(OH), ZrO₂, TiO₂</span>).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION IV -->
+        <section id="sec-4" class="fiche-block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 class="text-xl font-bold text-teal-700 dark:text-teal-400">IV. Voie Polymérique : Polymérisation d'Entités Moléculaires (P.E.M.)</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Alcoxydes</span>
+          </div>
+
+          <!-- Réactions -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-teal-700 dark:text-teal-400">1. Hydrolyse</p>
+              <p class="formula mt-1">M(OR)ₙ + x H₂O → M(OR)ₙ₋ₓ(OH)ₓ + x ROH</p>
+              <p class="text-xs text-slate-500 mt-1">Initiation par addition d'eau (<span class="formula">h = n_H₂O / n_alcoxyde</span>).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-indigo-700 dark:text-indigo-400">2. Oxolation (Condensation)</p>
+              <p class="formula mt-1">M-OH + HO-M → M-O-M + H₂O</p>
+              <p class="text-xs text-slate-500 mt-1">Formation de ponts oxo avec élimination d'eau.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-purple-700 dark:text-purple-400">3. Alcoxolation (Condensation)</p>
+              <p class="formula mt-1">M-OR + HO-M → M-O-M + ROH</p>
+              <p class="text-xs text-slate-500 mt-1">Formation de ponts oxo avec élimination d'alcool.</p>
+            </div>
+          </div>
+
+          <!-- Réactivité des alcoxydes -->
+          <div class="space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Réactivité des alcoxydes métalliques M(OR)ₙ</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              La réactivité nucléophile dépend de <strong>3 facteurs intrinsèques</strong> : (1) l'<strong>électropositivité</strong> du métal (et donc sa <strong>charge partielle <span class="formula">δ(M)</span></strong>), (2) sa <strong>coordinance maximale <span class="formula">N</span></strong> (insaturation de coordinance <span class="formula">N − n</span>), et (3) l'<strong>encombrement stérique</strong> des groupements alkyles <span class="formula">R</span>.
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="w-full text-sm text-center">
+                <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase">
+                  <tr>
+                    <th class="px-3 py-2 text-left">Alcoxyde</th>
+                    <th class="px-3 py-2">Zr(OEt)₄</th>
+                    <th class="px-3 py-2">Ti(OEt)₄</th>
+                    <th class="px-3 py-2">VO(OEt)₃</th>
+                    <th class="px-3 py-2">W(OEt)₆</th>
+                    <th class="px-3 py-2">Si(OEt)₄ (TEOS)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs sm:text-sm">
+                  <tr>
+                    <td class="px-3 py-2 font-sans font-semibold text-left">Charge partielle δ(M)</td>
+                    <td class="px-3 py-2 text-rose-600 dark:text-rose-400 font-bold">+0,65</td>
+                    <td class="px-3 py-2 text-rose-600 dark:text-rose-400 font-bold">+0,63</td>
+                    <td class="px-3 py-2">+0,46</td>
+                    <td class="px-3 py-2">+0,43</td>
+                    <td class="px-3 py-2 text-blue-600 dark:text-blue-400 font-bold">+0,32</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-sans font-semibold text-left">Coordinance max N</td>
+                    <td class="px-3 py-2">7</td>
+                    <td class="px-3 py-2">6</td>
+                    <td class="px-3 py-2">6</td>
+                    <td class="px-3 py-2">6</td>
+                    <td class="px-3 py-2">4 (saturé)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Conséquence : <span class="formula font-semibold">Ti(OEt)₄</span> s'hydrolyse <span class="font-bold">10⁵ fois plus vite</span> que <span class="formula font-semibold">Si(OEt)₄</span> !
+            </p>
+          </div>
+
+          <!-- Encadré Calcul type examen -->
+          <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 text-sm space-y-1">
+            <p class="font-bold text-indigo-800 dark:text-indigo-300">🧮 Calcul type Partiel (Annale ENSCM) — Volume d'eau et taux d'hydrolyse h :</p>
+            <p class="text-xs sm:text-sm">
+              <strong>Énoncé :</strong> Isopropoxyde de cérium(IV) (<span class="formula">M = 376,46 g/mol</span>) à <span class="formula">C = 1 mol/L</span> dans <span class="formula">V = 100 mL</span> d'isopropanol. Quel volume d'eau distillée ajouter pour un taux d'hydrolyse <span class="formula">h = 10</span> ?<br/>
+              <strong>Résolution :</strong> <span class="formula">n(Ce) = C × V = 1 × 0,100 = 0,10 mol</span>. Or <span class="formula">h = n(H₂O) / n(Ce) = 10 ⇒ n(H₂O) = 10 × 0,10 = 1,0 mol</span>.
+              Avec <span class="formula">M(H₂O) = 18 g/mol</span> et <span class="formula">ρ(H₂O) = 1 g/mL</span> : <span class="formula font-bold text-indigo-700 dark:text-indigo-300">V(H₂O) = 18 mL</span>.
+              <em>(Note : un taux très élevé comme h = 100 accélère fortement les cinétiques et provoque une précipitation rapide).</em>
+            </p>
+          </div>
+
+          <!-- Catalyseur vs Chélatant + Catalyse acide vs basique -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+              <h4 class="font-bold text-slate-900 dark:text-white">Catalyseur vs Agent Chélatant</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>• <strong>Catalyseur</strong> (<span class="formula">HCl, HF, HNO₃, H₂SO₄, NH₄OH</span>) : <strong>accélère</strong> les cinétiques d'hydrolyse et/ou de condensation et diminue le temps de gel <span class="formula">t_g</span> (ex. TEOS : <span class="formula">t_g = 1000 h</span> sans catalyseur contre <span class="formula">12 h</span> avec <span class="formula">HF</span>).</li>
+                <li>• <strong>Agent chélatant</strong> (acide acétique, acétylacétone, acide citrique, acide tartrique, acide salicylique) : forme des complexes stables (mono-adduits) qui <strong>ralentissent et contrôlent</strong> la réactivité et la morphologie (ex. synthèse de <span class="formula">Y₂O₃</span> : acide citrique → poudre « éponge » vs acide tartrique → poudre « sable fin »).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+              <h4 class="font-bold text-slate-900 dark:text-white">Catalyse Acide vs Catalyse Basique (Silice)</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>• <strong>Catalyse acide (<span class="formula">pH &lt; 2–3</span>) :</strong> protonation de <span class="formula">-OR</span> puis <span class="formula">SN2</span>. <strong>Hydrolyse &gt; Condensation</strong> → chaînes polymériques faiblement réticulées / linéaires → <strong>gel microporeux (pores &lt; 20 Å)</strong>.</li>
+                <li>• <strong>Catalyse basique (<span class="formula">pH &gt; 3</span>) :</strong> attaque nucléophile (<span class="formula">OH⁻ / Si-O⁻</span>) <span class="formula">SN2</span>. <strong>Condensation &gt; Hydrolyse</strong> → clusters très ramifiés, particules sphériques denses (procédé <strong>Stöber</strong>) → <strong>gel mésoporeux (pores &gt; 20 Å)</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SVG 4 : Courbe en V log(V) vs pH et structures -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 print-break-inside-avoid">
+            <p class="text-xs font-bold uppercase tracking-wider text-center text-slate-500 mb-2">Schéma 4 : Cinétique & Architecture de SiO₂ selon le pH (Voie P.E.M.)</p>
+            <svg viewBox="0 0 640 185" class="w-full h-auto">
+              <!-- Axes -->
+              <line x1="60" y1="20" x2="60" y2="155" stroke="#64748b" stroke-width="1.5" />
+              <line x1="60" y1="155" x2="400" y2="155" stroke="#64748b" stroke-width="1.5" />
+              <text x="25" y="88" fill="#64748b" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-90 25 88)">log V (disparition monomère)</text>
+              <text x="60" y="172" fill="#64748b" font-size="10" text-anchor="middle">0</text>
+              <text x="155" y="172" fill="#d97706" font-size="10" font-weight="bold" text-anchor="middle">pH ~ 2,5–3 (PCN SiO₂)</text>
+              <text x="385" y="172" fill="#64748b" font-size="10" text-anchor="middle">8 (pH)</text>
+              <!-- Courbe en V -->
+              <path d="M 75 40 Q 115 135, 155 135 Q 230 135, 365 25" fill="none" stroke="#0d9488" stroke-width="3" />
+              <circle cx="155" cy="135" r="4.5" fill="#f59e0b" />
+              <text x="102" y="115" fill="#2563eb" font-size="9.5" font-weight="bold" text-anchor="middle">Catalyse acide</text>
+              <text x="295" y="115" fill="#7c3aed" font-size="9.5" font-weight="bold" text-anchor="middle">Catalyse basique</text>
+
+              <!-- Encarts structures à droite -->
+              <rect x="420" y="18" width="205" height="65" rx="8" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" />
+              <text x="522" y="36" fill="#1d4ed8" font-size="10" font-weight="bold" text-anchor="middle">Milieu Acide : Chaînes linéaires</text>
+              <path d="M 445 55 Q 480 42, 515 58 T 595 52" fill="none" stroke="#2563eb" stroke-width="2" />
+              <path d="M 455 68 Q 500 75, 540 60 T 600 68" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="522" y="78" fill="#1e40af" font-size="8.5" text-anchor="middle">Gel microporeux (&lt; 20 Å)</text>
+
+              <rect x="420" y="96" width="205" height="72" rx="8" fill="#8b5cf6" fill-opacity="0.1" stroke="#8b5cf6" />
+              <text x="522" y="114" fill="#6d28d9" font-size="10" font-weight="bold" text-anchor="middle">Milieu Basique : Clusters sphériques</text>
+              <circle cx="475" cy="138" r="11" fill="#8b5cf6" fill-opacity="0.5" stroke="#6d28d9" />
+              <circle cx="522" cy="138" r="11" fill="#8b5cf6" fill-opacity="0.5" stroke="#6d28d9" />
+              <circle cx="569" cy="138" r="11" fill="#8b5cf6" fill-opacity="0.5" stroke="#6d28d9" />
+              <text x="522" y="161" fill="#5b21b6" font-size="8.5" text-anchor="middle">Gel mésoporeux (&gt; 20 Å) • Stöber</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- SECTION V -->
+        <section id="sec-5" class="fiche-block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 class="text-xl font-bold text-teal-700 dark:text-teal-400">V. Mise en Forme, Séchage & Applications</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Procédés</span>
+          </div>
+
+          <!-- SVG 5 : Diagramme global des voies de mise en forme -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 print-break-inside-avoid">
+            <p class="text-xs font-bold uppercase tracking-wider text-center text-slate-500 mb-2">Schéma 5 : Panorama des Voies de Mise en Forme Sol-Gel</p>
+            <svg viewBox="0 0 680 215" class="w-full h-auto">
+              <!-- Précurseurs -->
+              <rect x="10" y="85" width="95" height="42" rx="8" fill="#0d9488" />
+              <text x="57" y="104" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Précurseurs</text>
+              <text x="57" y="117" fill="#ccfbf1" font-size="8.5" text-anchor="middle">(Sels / Alcoxydes)</text>
+              <line x1="105" y1="106" x2="140" y2="106" stroke="#64748b" stroke-width="2" />
+              <!-- SOL -->
+              <rect x="140" y="85" width="85" height="42" rx="8" fill="#0284c7" />
+              <text x="182" y="109" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">SOL</text>
+
+              <!-- Branches depuis SOL -->
+              <!-- Haut : Dip / Spin / Spray -->
+              <path d="M 182 85 L 182 32 L 245 32" fill="none" stroke="#64748b" stroke-width="1.5" />
+              <rect x="245" y="12" width="165" height="40" rx="7" fill="#e0f2fe" stroke="#0284c7" />
+              <text x="327" y="29" fill="#0369a1" font-size="9.5" font-weight="bold" text-anchor="middle">Dip / Spin / Spray-coating</text>
+              <text x="327" y="42" fill="#0c4a6e" font-size="8.5" text-anchor="middle">→ Films minces (nm à μm)</text>
+
+              <!-- Bas : Filage -->
+              <path d="M 182 127 L 182 182 L 245 182" fill="none" stroke="#64748b" stroke-width="1.5" />
+              <rect x="245" y="162" width="165" height="40" rx="7" fill="#f3e8ff" stroke="#7c3aed" />
+              <text x="327" y="179" fill="#6d28d9" font-size="9.5" font-weight="bold" text-anchor="middle">Filage / Étirage / Extrusion</text>
+              <text x="327" y="192" fill="#4c1d95" font-size="8.5" text-anchor="middle">→ Fibres (SAFFIL, YBaCuO)</text>
+
+              <!-- Droite vers GEL -->
+              <line x1="225" y1="106" x2="275" y2="106" stroke="#64748b" stroke-width="2" />
+              <rect x="275" y="85" width="80" height="42" rx="8" fill="#4f46e5" />
+              <text x="315" y="109" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">GEL</text>
+
+              <!-- Gel vers Aérogel -->
+              <path d="M 355 96 L 415 62 L 455 62" fill="none" stroke="#64748b" stroke-width="1.5" />
+              <rect x="455" y="38" width="210" height="46" rx="8" fill="#fef3c7" stroke="#d97706" />
+              <text x="560" y="56" fill="#b45309" font-size="9.5" font-weight="bold" text-anchor="middle">Séchage Supercritique (CO₂)</text>
+              <text x="560" y="70" fill="#78350f" font-size="8.5" text-anchor="middle">→ AÉROGEL (99% pores, 3 kg/m³)</text>
+
+              <!-- Gel vers Xérogel -->
+              <path d="M 355 116 L 415 150 L 455 150" fill="none" stroke="#64748b" stroke-width="1.5" />
+              <rect x="455" y="126" width="210" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" />
+              <text x="560" y="144" fill="#15803d" font-size="9.5" font-weight="bold" text-anchor="middle">Évaporation lente (P atm)</text>
+              <text x="560" y="158" fill="#14532d" font-size="8.5" text-anchor="middle">→ XÉROGEL → Broyage (Poudre) / Frittage</text>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-bold text-slate-900 dark:text-white">Monolithes : Xérogel vs Aérogel</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>• <strong>Xérogel :</strong> séchage par <strong>évaporation lente à pression atmosphérique</strong> (température modérée). Subit de fortes <strong>contraintes capillaires</strong> → contraction importante, risque élevé de fissuration, faible porosité.</li>
+                <li>• <strong>Aérogel :</strong> séchage en <strong>conditions supercritiques</strong> en autoclave (ex. échange par <span class="formula">CO₂</span> à <span class="formula">T &gt; 31 °C</span> et <span class="formula">P ≈ 85 bar</span>). Suppression de l'interface liquide/vapeur (tension superficielle nulle) → structure intacte, <strong>porosité ~99 %</strong> (pores 100–500 Å), densité ultra-faible (<span class="formula">3 kg/m³</span>, 1000× moins dense que le verre), super isolant thermique (<span class="formula">-270 °C à 650 °C</span>), collecteur de poussières spatiales (sonde <em>Stardust</em>).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-bold text-slate-900 dark:text-white">Films Minces, Membranes & Hybrides</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>• <strong>Dip-coating (trempage) :</strong> à partir d'un <strong>sol stable</strong>. Idéal pour traiter de <strong>grandes surfaces / vitrages</strong> (anti-reflets, vitrages électrochromes <span class="formula">WO₃ + x Li⁺ + x e⁻ ⇌ LiₓWO₃</span> incolore ⇌ bleu).</li>
+                <li>• <strong>Spin-coating (centrifugation) :</strong> dépôt uniforme pour <strong>petits substrats plans</strong> et multicouches.</li>
+                <li>• <strong>Spray-coating (pulvérisation) :</strong> dépôt rapide sur <strong>grandes surfaces</strong> (verre, métal, plastique) à partir d'un sol.</li>
+                <li>• <strong>Membranes asymétriques :</strong> support fritté → MF → UF/NF par sol-gel (ex. <span class="formula">HfO₂</span> seuil 420 D / pores 1,4 nm ; <span class="formula">Al₂O₃</span> boehmite seuil 375 D / pores 1 nm).</li>
+                <li>• <strong>Matériaux hybrides organiques-inorganiques :</strong> accessibles par <strong>tous les modes de synthèse</strong> (voie PEM avec <span class="formula">(RO)₃Si-X</span>, DSC, intercalation, hydrothermale).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION VI -->
+        <section id="sec-6" class="fiche-block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 class="text-xl font-bold text-teal-700 dark:text-teal-400">VI. Intercalation & Synthèse Hydrothermale</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Autres Voies</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-bold text-slate-900 dark:text-white">Intercalation vs Insertion</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>• <strong>Intercalation :</strong> introduction <strong>RÉVERSIBLE</strong> d'ions ou de molécules au sein d'une matrice hôte (liaisons faibles entre feuillets 2D comme le graphite ou les silicates, ou en fibres/nid d'abeille).</li>
+                <li>• <strong>Insertion :</strong> phénomène <strong>irréversible</strong> (≠ intercalation).</li>
+                <li>• <strong>Applications phares :</strong> batteries Li-ion (<span class="formula">LiC₆ + CoO₂ ⇌ C₆ + LiCoO₂</span>), fenêtres électrochromes (<span class="formula">WO₃ / LiₓWO₃</span>).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-bold text-slate-900 dark:text-white">Synthèse Hydrothermale (ou Solvothermale)</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>• <strong>Principe :</strong> réaction en solution aqueuse fermée sous <strong>pression autogène</strong> à basse température (<span class="formula">T ≤ 350 °C</span>).</li>
+                <li>• <strong>Avantages majeurs :</strong> obtient directement des matériaux de <strong>très bonne cristallinité</strong> (<strong>pas d'étape de calcination nécessaire</strong>, contrairement aux voies DSC et PEM !), grande pureté chimique, granulométrie homogène, forte réactivité au frittage, pas de broyage (zéro pollution).</li>
+                <li>• <strong>Paramètres de contrôle :</strong> température, temps de réaction, pH et nature des précurseurs contrôlent la phase, la taille et la morphologie (ex. <span class="formula">BaTiO₃, PbTiO₃, ZrO₂</span>, zéolithes, nanotubes de C).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION VII : PIÈGES PARTIELS ENSCM -->
+        <section id="sec-7" class="fiche-block bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-300 dark:border-amber-800 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-800/70 pb-3">
+            <h2 class="text-xl font-bold text-amber-900 dark:text-amber-300">⚠️ VII. Check-list des Pièges Récurrents (Partiels ENSCM 2016 & 2017)</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-200/70 dark:bg-amber-900 text-amber-900 dark:text-amber-200">Objectif 20/20</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>1. Sol stable vs instable :</strong> Stable = <em>Brownien &gt; Gravitation</em>. Instable / précipité = <em>Brownien &lt; Gravitation</em>.
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>2. Gel physique vs chimique :</strong> Seul le <strong>gel physique</strong> est réversible et <strong>thixotrope</strong> (Van der Waals). Le gel chimique est covalent et irréversible.
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>3. Peptisation :</strong> Permet de passer d'un <strong>précipité</strong> à un <strong>sol colloïdal stable</strong> par répulsions électrostatiques (et non d'agglomérer).
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>4. Signe de surface & PCN :</strong> Si <span class="formula">pH &lt; PCN</span> → charge <strong>positive (+)</strong>. Ex. Silice (<span class="formula">PCN ≈ 3</span>) à <span class="formula">pH = 1</span> → particules chargées <strong>positivement</strong> !
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>5. Point de charge nulle vs PIE :</strong> PCN = complexe sous forme <strong>neutre</strong>. PIE = forte agrégation/floculation (<span class="formula">ζ = 0</span>, gélification impossible).
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>6. Condensation aqueuse :</strong> Nécessite obligatoirement la présence d'espèces <strong>HYDROXO (<span class="formula">-OH</span>)</strong> (ni aquo seul, ni oxo seul) et forme des ponts <strong>ol et oxo</strong>.
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>7. Catalyseur vs Chélatant :</strong> Catalyseur = <strong>accélère</strong> les cinétiques. Agent chélatant (citrique, tartrique, acac) = <strong>ralentit / contrôle</strong> les cinétiques.
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>8. Catalyse acide vs basique (PEM) :</strong> Acide → <strong>hydrolyse &gt; condensation</strong> → chaînes linéaires peu réticulées (microporeux). Basique → <strong>condensation &gt; hydrolyse</strong> → clusters sphériques ramifiés (mésoporeux).
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>9. Cristallinité :</strong> Voies sol-gel classiques (DSC et PEM) → matériaux <strong>peu cristallins / amorphes</strong> (calcination requise). Synthèse <strong>hydrothermale</strong> → <strong>très cristallins</strong> directement (sans calcination).
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50">
+              <strong>10. Séchage, Films & Intercalation :</strong> Supercritique = <strong>Aérogel</strong> (xérogel = évaporation lente). Grandes surfaces = <strong>dip-coating</strong> ou <strong>spray-coating</strong> (spin = petites surfaces). <strong>Intercalation = réversible</strong> (insertion = irréversible). Hybrides = <strong>tous les modes</strong>.
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 2 : DECK DE 200 FLASHCARDS RECTO / VERSO PROGRESSIVES             -->
+  <!-- ===================================================================== -->
+  <section id="view-flashcards" class="hidden max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+    <!-- Barre de progression & statistiques -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Deck Progressif : 200 Flashcards Recto / Verso</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Raccourcis clavier : <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs">Espace</kbd> retourner • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs">→</kbd> naviguer
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4 text-sm">
+          <div class="text-center px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900">
+            <span id="stat-mastered" class="font-bold text-emerald-700 dark:text-emerald-400 text-base">0</span>
+            <span class="text-xs text-emerald-600 dark:text-emerald-300 block">Maîtrisées</span>
+          </div>
+          <div class="text-center px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900">
+            <span id="stat-review" class="font-bold text-amber-700 dark:text-amber-400 text-base">0</span>
+            <span class="text-xs text-amber-600 dark:text-amber-300 block">À revoir</span>
+          </div>
+          <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 underline">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression globale -->
+      <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+        <div id="mastery-bar" class="bg-gradient-to-r from-teal-500 to-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Filtres par niveau progressif & mode -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex flex-wrap gap-1.5" id="level-filters">
+          <button onclick="setLevelFilter('all')" data-lvl="all"
+            class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 text-white shadow-sm">
+            Toutes (200)
+          </button>
+          <button onclick="setLevelFilter('1')" data-lvl="1"
+            class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">
+            Niv. 1 : Bases (1–50)
+          </button>
+          <button onclick="setLevelFilter('2')" data-lvl="2"
+            class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">
+            Niv. 2 : Mécanismes (51–100)
+          </button>
+          <button onclick="setLevelFilter('3')" data-lvl="3"
+            class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">
+            Niv. 3 : Calculs & Procédés (101–150)
+          </button>
+          <button onclick="setLevelFilter('4')" data-lvl="4"
+            class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">
+            Niv. 4 : Pièges Partiels (151–200)
+          </button>
+          <button onclick="setLevelFilter('review')" data-lvl="review"
+            class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-200">
+            🔁 À revoir
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="shuffleDeck()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+            🔀 Mélanger
+          </button>
+          <button id="toggle-list-btn" onclick="toggleListView()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100">
+            📋 Liste complète
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE CARTE INTERACTIVE 3D -->
+    <div id="fc-interactive-zone" class="space-y-5">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
+        <span id="fc-counter">Carte 1 / 200</span>
+        <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Niveau 1 • Fondamentaux</span>
+      </div>
+
+      <!-- Carte Recto / Verso -->
+      <div class="perspective-1000 w-full max-w-3xl mx-auto">
+        <div id="fc-card-inner" onclick="flipCard()"
+          class="relative w-full min-h-[300px] sm:min-h-[340px] cursor-pointer transform-style-3d">
+
+          <!-- RECTO -->
+          <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200 dark:border-slate-700 shadow-lg p-6 sm:p-10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">RECTO • QUESTION</span>
+              <span id="fc-id-recto" class="font-mono text-xs text-slate-400">#001</span>
+            </div>
+            <div class="my-auto py-4 text-center">
+              <p id="fc-question" class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug">
+                Chargement...
+              </p>
+            </div>
+            <div class="text-center text-xs text-slate-400">
+              Clique sur la carte ou appuie sur <span class="font-mono">Espace</span> pour voir la réponse
+            </div>
+          </div>
+
+          <!-- VERSO -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-teal-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 rounded-3xl border-2 border-teal-500/60 shadow-lg p-6 sm:p-10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">VERSO • RÉPONSE</span>
+              <span id="fc-id-verso" class="font-mono text-xs text-slate-400">#001</span>
+            </div>
+            <div class="my-auto py-4 text-center space-y-3">
+              <p id="fc-answer" class="text-base sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed">
+                Réponse...
+              </p>
+            </div>
+            <div class="text-center text-xs text-slate-500 dark:text-slate-400">
+              Auto-évalue-toi ci-dessous avant de passer à la suivante
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Boutons de navigation et d'auto-évaluation -->
+      <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <button onclick="prevCard()"
+          class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm shadow-sm transition">
+          ← Précédente
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button onclick="markCard('review')"
+            class="px-4 py-3 rounded-2xl bg-amber-100 dark:bg-amber-950/70 hover:bg-amber-200 text-amber-900 dark:text-amber-300 font-semibold text-sm transition">
+            🔁 À revoir
+          </button>
+          <button onclick="markCard('mastered')"
+            class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+            ✅ Maîtrisée
+          </button>
+        </div>
+
+        <button onclick="nextCard()"
+          class="px-5 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition">
+          Suivante →
+        </button>
+      </div>
+    </div>
+
+    <!-- MODE LISTE COMPLÈTE DES 200 CARTES -->
+    <div id="fc-list-zone" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <input id="fc-list-search" type="text" oninput="renderFullList()"
+          placeholder="Rechercher parmi les 200 questions / réponses..."
+          class="w-full sm:w-96 px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <span id="fc-list-count" class="text-xs font-semibold text-slate-500">200 cartes affichées</span>
+      </div>
+      <div id="fc-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+
+  </section>
+
+  <!-- PIED DE PAGE -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-400 no-print">
+    Support de révision Chimie Douce • UE 7.2 ENSCM (Cours S. Cerneaux & Annales 2016–2017) • 200 Flashcards Progressives
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIQUE JAVASCRIPT + BASE DES 200 FLASHCARDS                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Base exhaustive des 200 flashcards progressives (50 par niveau)
+    const FLASHCARDS = [
+      // =========================================================================
+      // NIVEAU 1 (1 à 50) : FONDAMENTAUX, DÉFINITIONS CLÉS & CHIMIE DU SOLIDE
+      // =========================================================================
+      { id: 1, lvl: 1, cat: "Généralités", q: "Quelle est la gamme de température typique de la chimie douce ?", a: "De la température ambiante jusqu'à < 300 °C (environ 350 °C max en synthèse hydrothermale), contre > 1200–1500 °C en chimie du solide traditionnelle." },
+      { id: 2, lvl: 1, cat: "Généralités", q: "Quel facteur régit la transition sol-gel en chimie douce : la thermodynamique ou la cinétique ?", a: "La CINÉTIQUE (contrôle chimique de l'assemblage à l'échelle moléculaire), contrairement à la chimie des hautes températures régie par la thermodynamique." },
+      { id: 3, lvl: 1, cat: "Généralités", q: "Quel organisme marin illustre la synthèse bio-inspirée d'un exosquelette de verre en chimie douce ?", a: "Les diatomées (plancton marin), qui synthétisent des architectures complexes de silice hydratée (SiO₂·nH₂O) à température ambiante." },
+      { id: 4, lvl: 1, cat: "Chimie du solide", q: "Pourquoi les réactions de chimie traditionnelle du solide (ex. MgO + Al₂O₃ → MgAl₂O₄) sont-elles très lentes et énergivores ?", a: "À cause de la très faible diffusion des atomes dans l'état solide, nécessitant des températures > 1500 °C pendant plusieurs jours." },
+      { id: 5, lvl: 1, cat: "Chimie du solide", q: "Quelle est la composition principale d'une porcelaine chinoise et sa température de cuisson ?", a: "Kaolin (30–60 %), quartz, feldspath et Fe₂O₃ (< 2 %), consolidés par frittage à T > 1200 °C." },
+      { id: 6, lvl: 1, cat: "Chimie du solide", q: "Quelles sont les trois étapes thermiques de fabrication traditionnelle d'un verre ?", a: "1) Fusion (800–1400 °C) ; 2) Affinage (1450–1530 °C, élimination des impuretés/bulles) ; 3) Braise (1530 °C, ajustement de la viscosité pour façonnage)." },
+      { id: 7, lvl: 1, cat: "Chimie du solide", q: "Cite deux oxydes formateurs de réseau vitreux et deux oxydes modificateurs.", a: "Formateurs : SiO₂, B₂O₃, P₂O₅. Modificateurs : Na₂O, K₂O, MgO (et stabilisants : CaO, ZnO, Fe₂O₃, PbO)." },
+      { id: 8, lvl: 1, cat: "Définitions", q: "Quelle est la gamme de taille d'une particule colloïdale ?", a: "Entre 1 nm et 500 nm." },
+      { id: 9, lvl: 1, cat: "Définitions", q: "Qu'est-ce qu'un sol (ou solution colloïdale) ?", a: "Une suspension stable de particules de taille colloïdale (1 à 500 nm) dispersées dans un solvant liquide (du solide dans du liquide)." },
+      { id: 10, lvl: 1, cat: "Définitions", q: "Quelle condition physique assure la stabilité d'un sol colloïdal ?", a: "Le mouvement brownien des particules est supérieur aux forces de gravitation (Mouvement brownien > Gravitation)." },
+      { id: 11, lvl: 1, cat: "Définitions", q: "Que se passe-t-il dans un sol lorsque la gravitation l'emporte sur le mouvement brownien ?", a: "Le sol est instable : les particules s'agglomèrent (floculation) et forment un précipité qui décante ou sédimente." },
+      { id: 12, lvl: 1, cat: "Définitions", q: "Qu'est-ce qu'un gel au sens physico-chimique ?", a: "Une structure rigide tridimensionnelle emprisonnant le solvant qui paraît macroscopiquement monophasée (du liquide dans du solide)." },
+      { id: 13, lvl: 1, cat: "Définitions", q: "Quelle est la différence entre un hydrogel et un alcogel ?", a: "Un hydrogel emprisonne un milieu aqueux (eau), tandis qu'un alcogel emprisonne un solvant alcoolique." },
+      { id: 14, lvl: 1, cat: "Définitions", q: "Par quel type d'interactions est maintenu un gel physique ?", a: "Par des interactions faibles de Van der Waals." },
+      { id: 15, lvl: 1, cat: "Définitions", q: "Qu'est-ce que la thixotropie d'un gel ?", a: "La propriété d'un gel physique réversible à redevenir un sol liquide fluide sous l'effet d'une agitation mécanique, puis à gélifier de nouveau au repos." },
+      { id: 16, lvl: 1, cat: "Définitions", q: "Un gel chimique est-il réversible ou thixotrope ?", a: "Non ! Un gel chimique est un réseau polymérique maintenu par des liaisons covalentes (oxopolymères) : il est irréversible et non thixotrope." },
+      { id: 17, lvl: 1, cat: "Voies Sol-Gel", q: "Que signifie l'acronyme D.S.C. en chimie douce ?", a: "Déstabilisation d'une Solution Colloïdale (aussi appelée voie colloïdale)." },
+      { id: 18, lvl: 1, cat: "Voies Sol-Gel", q: "Que signifie l'acronyme P.E.M. en chimie douce ?", a: "Polymérisation d'Entités Moléculaires (aussi appelée voie polymérique)." },
+      { id: 19, lvl: 1, cat: "Voies Sol-Gel", q: "Quels sont les précurseurs utilisés dans la voie colloïdale (D.S.C.) ?", a: "Des sels minéraux ou des oxydes hydratés en solution aqueuse." },
+      { id: 20, lvl: 1, cat: "Voies Sol-Gel", q: "Quels sont les précurseurs utilisés dans la voie polymérique (P.E.M.) ?", a: "Des alcoxydes métalliques M(OR)ₙ (ou chloroalcoxydes / alcoxydes fonctionnalisés) en solvant non aqueux (alcool R-OH)." },
+      { id: 21, lvl: 1, cat: "Voies Sol-Gel", q: "Quel type de gel intermédiaire obtient-on par la voie D.S.C. ?", a: "Un gel physique réversible (thixotrope)." },
+      { id: 22, lvl: 1, cat: "Voies Sol-Gel", q: "Quel type de gel intermédiaire obtient-on par la voie P.E.M. ?", a: "Un gel chimique irréversible (réseau covalent)." },
+      { id: 23, lvl: 1, cat: "Solvant eau", q: "Quelles deux propriétés physiques font de l'eau un excellent solvant des sels minéraux ?", a: "Son moment dipolaire élevé (μ = 1,84 D → pouvoir solvatant) et sa constante diélectrique élevée (ε = 78,5 → pouvoir dissociant)." },
+      { id: 24, lvl: 1, cat: "Solvant eau", q: "Quelle est la formule du pouvoir polarisant (PP) d'un cation Mᶻ⁺ de rayon r ?", a: "PP = z / r² (il augmente quand la charge z augmente et que le rayon r diminue)." },
+      { id: 25, lvl: 1, cat: "Solvant eau", q: "Comment évolue le nombre de molécules d'eau de solvatation d'un cation quand son pouvoir polarisant augmente ?", a: "Le nombre de molécules d'eau participant à la sphère de solvatation augmente." },
+      { id: 26, lvl: 1, cat: "Espèces aqueuses", q: "Quel type d'espèces forment les cations de faible charge et petite polarisation (ex. alcalins, alcalino-terreux) dans l'eau ?", a: "Des espèces AQUO (ex. [Li(OH₂)₄]⁺, [M(OH₂)₆]²⁺), à caractère basique en solution." },
+      { id: 27, lvl: 1, cat: "Espèces aqueuses", q: "Quel type d'espèces forment les éléments à degré d'oxydation élevé (z = 4 à 8) dans l'eau ?", a: "Des espèces anioniques OXO (oxydes covalents), à caractère acide en solution (ex. SO₃ + H₂O → SO₄²⁻ + 2H⁺)." },
+      { id: 28, lvl: 1, cat: "Espèces aqueuses", q: "Cite trois oxydes métalliques possédant un caractère amphotère en solution aqueuse.", a: "Al₂O₃, V₂O₅, Cr₂O₇ (ainsi que TiO₂, SiO₂, ZrO₂)." },
+      { id: 29, lvl: 1, cat: "Surfaces", q: "Que signifie l'acronyme P.C.N. ?", a: "Point de Charge Nulle : valeur de pH pour laquelle la surface d'un oxyde amphotère porte une charge nette nulle." },
+      { id: 30, lvl: 1, cat: "Surfaces", q: "Quel est le signe de la charge de surface d'un oxyde amphotère lorsque pH < PCN ?", a: "Positif (+), par protonation des groupements de surface : M-OH + H₃O⁺ → M-OH₂⁺ + H₂O." },
+      { id: 31, lvl: 1, cat: "Surfaces", q: "Quel est le signe de la charge de surface d'un oxyde amphotère lorsque pH > PCN ?", a: "Négatif (-), par déprotonation des groupements de surface : M-OH + OH⁻ → M-O⁻ + H₂O." },
+      { id: 32, lvl: 1, cat: "Surfaces", q: "Donne l'ordre croissant des PCN des quatre oxydes suivants : MgO, Al₂O₃, TiO₂, SiO₂.", a: "SiO₂ (~2,5–3) < TiO₂ (~6) < Al₂O₃ (~9) < MgO (~12)." },
+      { id: 33, lvl: 1, cat: "Colloïdes", q: "Qu'est-ce que la peptisation ?", a: "L'ajout d'un électrolyte (acide, base ou sel) sur un précipité ou oxyde hydraté pour créer des charges de surface et des répulsions électrostatiques conduisant à un sol stable." },
+      { id: 34, lvl: 1, cat: "Colloïdes", q: "Que signifie le sigle D.L.V.O. ?", a: "Derjaguin, Landau, Verwey et Overbeek : théorie décrivant la stabilité des colloïdes par l'équilibre entre attraction de Van der Waals et répulsion électrostatique." },
+      { id: 35, lvl: 1, cat: "Colloïdes", q: "Que signifie P.I.E. ?", a: "Point Isoélectrique : pH auquel les charges positives et négatives se compensent (potentiel zêta ζ = 0), provoquant la floculation du sol." },
+      { id: 36, lvl: 1, cat: "Alcoxydes", q: "Quelle est la formule générale d'un alcoxyde métallique ?", a: "M(OR)ₙ, où M est un métal/métalloïde (Si, Ti, Zr, Al...), n sa valence et R un groupement alkyle." },
+      { id: 37, lvl: 1, cat: "Alcoxydes", q: "Qu'est-ce qu'un chloroalcoxyde et un alcoxyde fonctionnalisé ?", a: "Chloroalcoxyde : ClₓM(OR)ₙ₋ₓ. Alcoxyde fonctionnalisé : R'ₓM(OR)ₙ₋ₓ (où R' est un groupement organique non hydrolysable lié directement à M, utile pour les hybrides)." },
+      { id: 38, lvl: 1, cat: "Alcoxydes", q: "Comment s'écrit la réaction d'hydrolyse d'un alcoxyde métallique M(OR)ₙ ?", a: "M(OR)ₙ + x H₂O → M(OR)ₙ₋ₓ(OH)ₓ + x ROH." },
+      { id: 39, lvl: 1, cat: "Alcoxydes", q: "Comment s'écrit la réaction d'oxolation entre deux espèces hydrolysées ?", a: "M-OH + HO-M → M-O-M + H₂O (formation d'un pont oxo avec départ d'eau)." },
+      { id: 40, lvl: 1, cat: "Alcoxydes", q: "Comment s'écrit la réaction d'alcoxolation ?", a: "M-OR + HO-M → M-O-M + ROH (formation d'un pont oxo avec départ d'alcool)." },
+      { id: 41, lvl: 1, cat: "Séchage", q: "Comment appelle-t-on le gel sec obtenu par évaporation lente du solvant à pression atmosphérique ?", a: "Un xérogel." },
+      { id: 42, lvl: 1, cat: "Séchage", q: "Comment appelle-t-on le gel sec obtenu par séchage en conditions supercritiques ?", a: "Un aérogel." },
+      { id: 43, lvl: 1, cat: "Mise en forme", q: "Cite les trois techniques principales de dépôt de films minces par voie sol-gel.", a: "1) Dip-coating (trempage) ; 2) Spin-coating (centrifugation) ; 3) Spray-coating (pulvérisation)." },
+      { id: 44, lvl: 1, cat: "Intercalation", q: "Qu'est-ce que l'intercalation ?", a: "L'introduction réversible d'ions ou de molécules dans l'espace interfoliaire ou les canaux d'une matrice hôte (ex. graphite, silicates) maintenue par des liaisons faibles." },
+      { id: 45, lvl: 1, cat: "Hydrothermale", q: "Qu'est-ce que la synthèse hydrothermale ?", a: "Une synthèse en milieu aqueux fermé sous pression autogène et à température modérée (≤ 350 °C) conduisant directement à des matériaux bien cristallisés." },
+      { id: 46, lvl: 1, cat: "Avantages", q: "Cite trois avantages majeurs de la chimie douce par rapport à la chimie du solide.", a: "1) Faible consommation énergétique (T < 300 °C) ; 2) Contrôle cinétique et homogénéité moléculaire ; 3) Mise en forme aisée (films, fibres, aérogels, hybrides)." },
+      { id: 47, lvl: 1, cat: "Alcoxydes", q: "Que signifie l'abréviation TEOS ?", a: "Tétraéthoxysilane (ou orthosilicate de tétraéthyle) : Si(OC₂H₅)₄ ou Si(OEt)₄." },
+      { id: 48, lvl: 1, cat: "Alcoxydes", q: "Que représente le paramètre t_g en synthèse sol-gel ?", a: "Le temps de gel (temps nécessaire pour passer du sol liquide au réseau tridimensionnel figé du gel)." },
+      { id: 49, lvl: 1, cat: "Séchage", q: "Qu'est-ce que la synérèse d'un gel ?", a: "La contraction spontanée du réseau solide d'un gel au cours du vieillissement accompagnée de l'expulsion du liquide interstitiel hors des pores." },
+      { id: 50, lvl: 1, cat: "Applications", q: "Cite quatre domaines d'application des matériaux élaborés par chimie douce.", a: "Optique (anti-reflets, électrochromisme), énergie (batteries Li-ion), environnement/séparation (membranes NF/UF), biomédical/cosmétique (encapsulation d'actifs, verres bioactifs)." },
+
+      // =========================================================================
+      // NIVEAU 2 (51 à 100) : MÉCANISMES, VOIE COLLOÏDALE & VOIE POLYMÉRIQUE
+      // =========================================================================
+      { id: 51, lvl: 2, cat: "Double couche", q: "De quelles deux zones est constituée la double couche électrique autour d'un colloïde chargé ?", a: "1) La couche compacte (ou couche de Stern, délimitée par PIH et PEH) d'ions fortement adsorbés ; 2) La couche diffuse (Gouy-Chapman) où les ions se redistribuent thermiquement." },
+      { id: 52, lvl: 2, cat: "Double couche", q: "Où se situe le potentiel zêta (ζ) dans le modèle de la double couche électrique ?", a: "Au niveau du plan de cisaillement hydrodynamique (limite entre la couche liée qui se déplace avec la particule et le solvant mobile)." },
+      { id: 53, lvl: 2, cat: "Smoluchowski", q: "Écris la relation de Smoluchowski reliant mobilité électrophorétique et potentiel zêta.", a: "μₑ = v / E = (ζ · ε) / η (v : vitesse de migration, E : champ électrique, ζ : potentiel zêta, ε : constante diélectrique, η : viscosité)." },
+      { id: 54, lvl: 2, cat: "Smoluchowski", q: "Que vaut la mobilité électrophorétique μₑ au Point Isoélectrique (P.I.E.) ?", a: "μₑ = 0 (car le potentiel zêta ζ = 0)." },
+      { id: 55, lvl: 2, cat: "Smoluchowski", q: "Quel est l'effet d'une augmentation de la force ionique I (ajout de sel NaCl) sur l'épaisseur de la double couche électrique ?", a: "Elle comprime la double couche diffuse, diminue le potentiel zêta en valeur absolue et réduit la barrière de répulsion électrostatique (favorisant la déstabilisation/gélification)." },
+      { id: 56, lvl: 2, cat: "Hydrolyse aqueuse", q: "Quel mécanisme électronique explique l'acidité d'un cation solvaté [M(H₂O)ₙ]ᶻ⁺ ?", a: "Le transfert électronique d'une orbitale de l'oxygène de l'eau vers une orbitale atomique vacante du métal M renforce la liaison M–O au détriment de la liaison O–H, libérant H⁺." },
+      { id: 57, lvl: 2, cat: "Hydrolyse aqueuse", q: "Écris l'équation générale d'hydrolyse d'un complexe aquo [M(H₂O)ₙ]ᶻ⁺ avec un taux d'hydrolyse h.", a: "[M(H₂O)ₙ]ᶻ⁺ + h H₂O ⇌ [M(OH)ₕ(H₂O)ₙ₋ₕ]⁽ᶻ⁻ʰ⁾⁺ + h H₃O⁺ (noté aussi [MOₙH₂ₙ₋ₕ]⁽ᶻ⁻ʰ⁾⁺)." },
+      { id: 58, lvl: 2, cat: "Hydrolyse aqueuse", q: "Quelle est la nature du ligand d'un complexe [M(OH)ₕ(H₂O)ₙ₋ₕ]⁽ᶻ⁻ʰ⁾⁺ lorsque h = 0 ?", a: "Un complexe AQUO pur : [M(H₂O)ₙ]ᶻ⁺." },
+      { id: 59, lvl: 2, cat: "Hydrolyse aqueuse", q: "Quelle est la nature d'un complexe lorsque 0 < h < N ?", a: "Un complexe mixte AQUO-HYDROXO : [M(OH)ₓ(H₂O)ₙ₋ₓ]⁽ᶻ⁻ˣ⁾⁺." },
+      { id: 60, lvl: 2, cat: "Hydrolyse aqueuse", q: "Quelle est la nature d'un complexe lorsque h = N ?", a: "Un complexe HYDROXO pur : [M(OH)ₙ]⁽ⁿ⁻ᶻ⁾⁻." },
+      { id: 61, lvl: 2, cat: "Hydrolyse aqueuse", q: "Quelle est la nature d'un complexe lorsque N < h < 2N ?", a: "Un complexe mixte OXO-HYDROXO : [MOₓ(OH)ₙ₋ₓ]⁽ⁿ⁺ˣ⁻ᶻ⁾⁻." },
+      { id: 62, lvl: 2, cat: "Hydrolyse aqueuse", q: "Quelle est la nature d'un complexe lorsque h = 2N ?", a: "Un complexe OXO pur : [MOₙ]⁽²ⁿ⁻ᶻ⁾⁻." },
+      { id: 63, lvl: 2, cat: "Diagramme z-pH", q: "Sur le diagramme Charge (z) – pH, où se situent les domaines AQUO, HYDROXO et OXO ?", a: "AQUO : bas pH et faible charge z (bas à gauche) ; OXO : haut pH et forte charge z (haut à droite) ; HYDROXO : bande diagonale intermédiaire." },
+      { id: 64, lvl: 2, cat: "Cas Al3+", q: "Quelle est l'espèce neutre (PCN) formée lors de l'hydrolyse de [Al(OH₂)₆]³⁺ ?", a: "[Al(OH₂)₃(OH)₃]⁰ (solide en équilibre avec la solution, pas de charge de surface)." },
+      { id: 65, lvl: 2, cat: "Cas Al3+", q: "Que forme-t-on si l'on continue d'ajouter une base au-delà du PCN sur [Al(OH₂)₃(OH)₃]⁰ ?", a: "L'anion aluminate soluble : [Al(OH₂)₂(OH)₄]⁻." },
+      { id: 66, lvl: 2, cat: "Condensation", q: "Quel groupement chimique est strictement indispensable pour amorcer la condensation en solution aqueuse ?", a: "La présence d'au moins un groupement HYDROXO (-OH)." },
+      { id: 67, lvl: 2, cat: "Condensation", q: "Comment obtenir une espèce hydroxo à partir d'un complexe aquo ou d'un complexe oxo ?", a: "Par ajout d'une BASE sur un complexe aquo (déprotonation), ou par ajout d'un ACIDE sur un complexe oxo (protonation)." },
+      { id: 68, lvl: 2, cat: "Olation", q: "Écris la réaction d'olation et précise son mécanisme réactionnel.", a: "M(OH) + M(H₂O) → M–OH–M + H₂O. Elle s'effectue par substitution nucléophile SN1 (départ de la molécule d'eau labile)." },
+      { id: 69, lvl: 2, cat: "Oxolation", q: "Écris la réaction d'oxolation en milieu aqueux et précise son mécanisme.", a: "M(OH) + M(OH) → M–OH–M–OH → M–O–M + H₂O. Elle s'effectue en deux étapes par substitution nucléophile SN2." },
+      { id: 70, lvl: 2, cat: "Ponts ol/oxo", q: "À quel mode de liaison entre deux polyèdres de coordination correspond un pont μ₂-O(H) ?", a: "La liaison de 2 polyèdres par un SOMMET." },
+      { id: 71, lvl: 2, cat: "Ponts ol/oxo", q: "À quel mode de liaison entre deux polyèdres correspond un double pont 2-μ₂-O(H) ?", a: "La liaison de 2 polyèdres par une ARÊTE." },
+      { id: 72, lvl: 2, cat: "Ponts ol/oxo", q: "À quel mode de liaison correspond un triple pont 3-μ₂-O(H) ?", a: "La liaison de 2 polyèdres par une FACE (configuration très rare en raison de la répulsion entre cations)." },
+      { id: 73, lvl: 2, cat: "Ponts ol/oxo", q: "À quel mode de liaison correspond un pont μ₃-O(H) ?", a: "La liaison de 3 polyèdres de coordination par un SOMMET commun (configuration fréquente)." },
+      { id: 74, lvl: 2, cat: "Polycations", q: "Quelle est la formule du polycation d'aluminium de type Keggin obtenu par olation de [Al(OH₂)₆]³⁺ ?", a: "[Al₁₃O₄(OH)₂₄(H₂O)₁₂]⁷⁺ (un tétraèdre central AlO₄ entouré de 12 octaèdres AlO₆)." },
+      { id: 75, lvl: 2, cat: "Polyanions", q: "Comment obtient-on l'ion décavanadate [H₂V₁₀O₂₈]⁴⁻ à partir de l'orthovanadate VO₄³⁻ ?", a: "Par ajout d'acide (diminution du pH jusqu'à ~3) entraînant la protonation et la condensation par oxolation (VO₄³⁻ → V₂O₇⁴⁻ → V₄O₁₂⁴⁻ → [H₂V₁₀O₂₈]⁴⁻)." },
+      { id: 76, lvl: 2, cat: "Condensation", q: "Quelles sont les deux causes d'arrêt (terminaison) de la polycondensation en solution aqueuse ?", a: "1) Pour les espèces chargées : arrêt quand M n'est plus assez électrophile ou OH plus assez nucléophile ; 2) Pour les espèces neutres (PCN) : arrêt par précipitation d'un solide." },
+      { id: 77, lvl: 2, cat: "Déstabilisation DSC", q: "Cite trois moyens de déstabiliser un sol colloïdal pour former un gel physique en voie D.S.C.", a: "1) Modification du pH (rapprochement du PIE) ; 2) Ajout d'électrolyte (compression de la double couche) ; 3) Évaporation du solvant (diminution du volume accessible) ou mûrissement." },
+      { id: 78, lvl: 2, cat: "Réactivité PEM", q: "Quels sont les 3 paramètres gouvernant la réactivité d'un alcoxyde métallique M(OR)ₙ ?", a: "1) L'électropositivité / charge partielle δ(M) ; 2) La coordinance maximale N du métal (insaturation) ; 3) L'encombrement stérique des groupements R." },
+      { id: 79, lvl: 2, cat: "Réactivité PEM", q: "Classe par ordre décroissant de réactivité : Si(OEt)₄, Ti(OEt)₄, Zr(OEt)₄.", a: "Zr(OEt)₄ (δ = +0,65, N = 7) > Ti(OEt)₄ (δ = +0,63, N = 6) >> Si(OEt)₄ (δ = +0,32, N = 4)." },
+      { id: 80, lvl: 2, cat: "Réactivité PEM", q: "De quel ordre de grandeur Ti(OEt)₄ est-il plus réactif que Si(OEt)₄ vis-à-vis de l'hydrolyse ?", a: "Environ 10⁵ fois (100 000 fois) plus rapide." },
+      { id: 81, lvl: 2, cat: "Réactivité PEM", q: "Comment évolue la vitesse d'hydrolyse d'un alcoxyde quand la longueur ou la ramification du groupement alkyle R augmente (ex. OMe → OEt → OiPr → OtBu) ?", a: "Elle diminue en raison de l'augmentation de l'encombrement stérique autour du centre métallique." },
+      { id: 82, lvl: 2, cat: "Chélation", q: "Pourquoi utilise-t-on un agent chélatant (ex. acétylacétone, acide acétique) avec des alcoxydes de Ti ou Zr ?", a: "Parce que ces alcoxydes sont extrêmement réactifs avec l'eau et précipiteraient instantanément ; le chélatant ralentit et contrôle l'hydrolyse/condensation." },
+      { id: 83, lvl: 2, cat: "Chélation", q: "Quel est le rôle d'un agent chélatant sur la cinétique sol-gel ?", a: "Il RALENTIT les cinétiques d'hydrolyse et de condensation (contrairement à un catalyseur qui les accélère)." },
+      { id: 84, lvl: 2, cat: "Catalyse", q: "Quel est le rôle d'un catalyseur sur les cinétiques d'hydrolyse/condensation et sur le temps de gel t_g ?", a: "Il ACCÉLÈRE les cinétiques et DIMINUE le temps de gel t_g." },
+      { id: 85, lvl: 2, cat: "Catalyse", q: "Parmi HCl, HNO₃, H₂SO₄ et HF, quel acide donne le temps de gel le plus court pour Si(OEt)₄ et pourquoi ?", a: "HF (t_g = 12 h contre ~100 h pour les autres acides forts), car l'ion fluorure F⁻ agit comme un puissant catalyseur nucléophile." },
+      { id: 86, lvl: 2, cat: "Catalyse acide", q: "Quel est le mécanisme de l'hydrolyse d'un alcoxyde de silicium en catalyse acide ?", a: "Protonation rapide d'un oxygène alcoxy (-OR → -O⁺HR, créant un meilleur groupe partant ROH) suivie d'une substitution nucléophile SN2 par H₂O." },
+      { id: 87, lvl: 2, cat: "Catalyse acide", q: "En catalyse acide (voie PEM), quelle réaction est la plus rapide entre l'hydrolyse et la condensation ?", a: "L'HYDROLYSE est plus rapide que la condensation." },
+      { id: 88, lvl: 2, cat: "Catalyse acide", q: "Quelle architecture polymérique et quelle porosité obtient-on par catalyse acide sur Si(OEt)₄ ?", a: "Des chaînes polymériques faiblement réticulées et plutôt linéaires (enchevêtrées), formant un gel MICROPOREUX (pores < 20 Å)." },
+      { id: 89, lvl: 2, cat: "Catalyse basique", q: "Quel est le mécanisme de l'hydrolyse en catalyse basique conventionnelle ?", a: "Attaque nucléophile directe de l'ion OH⁻ sur l'atome de silicium (mécanisme SN2) avec départ de l'ion alcoolate RO⁻." },
+      { id: 90, lvl: 2, cat: "Catalyse basique", q: "En catalyse basique (voie PEM), quelle réaction est favorisée entre l'hydrolyse et la condensation ?", a: "La CONDENSATION est favorisée (plus rapide que l'hydrolyse)." },
+      { id: 91, lvl: 2, cat: "Catalyse basique", q: "Quelle architecture et quelle porosité obtient-on par catalyse basique sur Si(OEt)₄ ?", a: "Des espèces très ramifiées (clusters) et des particules denses sphériques, conduisant à un gel MÉSOPOREUX (pores > 20 Å)." },
+      { id: 92, lvl: 2, cat: "Catalyse", q: "Qu'est-ce que le procédé Stöber ?", a: "La synthèse par voie sol-gel en catalyse basique (NH₄OH dans l'éthanol) de nanoparticules sphériques monodisperses de silice SiO₂." },
+      { id: 93, lvl: 2, cat: "Catalyse", q: "À quel pH la vitesse globale de disparition du monomère Si(OEt)₄ est-elle minimale ?", a: "Autour de pH ≈ 2,5–3 (correspondant au PCN / point de charge nulle de la silice SiO₂, où les intermédiaires sont neutres)." },
+      { id: 94, lvl: 2, cat: "Polymérisation", q: "Quelles sont les 4 grandes étapes du processus de polymérisation inorganique en voie P.E.M. ?", a: "1) Initiation (hydrolyse) ; 2) Propagation (condensation en chaînes d'oxopolymères → sol) ; 3) Gélification à t_g (réseau 3D) ; 4) Vieillissement (polycondensation, synérèse) puis séchage." },
+      { id: 95, lvl: 2, cat: "Facteurs PEM", q: "Comment évolue le temps de gel t_g en fonction de la concentration en alcoxyde ?", a: "Une forte dilution augmente fortement t_g ; il existe une concentration optimale permettant d'obtenir un t_g court." },
+      { id: 96, lvl: 2, cat: "Cristallinité", q: "Quel est l'état cristallin habituel des solides issus des voies sol-gel classiques (DSC et PEM) juste après séchage ?", a: "Ils sont amorphes ou peu cristallins et nécessitent une étape thermique supplémentaire (calcination) pour cristalliser." },
+      { id: 97, lvl: 2, cat: "Charges partielles", q: "À quoi est proportionnelle l'électronégativité χ* d'un atome selon le modèle des charges partielles ?", a: "χ* ∝ Z* / r² (même dépendance que le pouvoir polarisant)." },
+      { id: 98, lvl: 2, cat: "Charges partielles", q: "Quelle est la relation entre la dureté ηᵢ* et l'électronégativité χᵢ* d'un atome i ?", a: "ηᵢ* = 1,36 √χᵢ* (calibrée à partir de NaF où δ(Na) = -δ(F) = 0,75)." },
+      { id: 99, lvl: 2, cat: "Charges partielles", q: "Quel est l'énoncé du principe d'égalisation des électronégativités ?", a: "Lors de la formation d'une molécule ou d'un complexe, le transfert électronique entre atomes cesse lorsque tous les atomes ont atteint la même électronégativité moyenne χ." },
+      { id: 100, lvl: 2, cat: "Charges partielles", q: "Comment prévoir la stabilité d'un hydroxyde M(OH)ₙ grâce à la charge partielle δ(H₂O) ?", a: "Si δ(H₂O) < 0, l'hydroxyde est stable (ex. Mn(OH)₂, Fe(OH)₂). Si δ(H₂O) > 0, il est instable et se déshydrate spontanément en oxy-hydroxyde ou oxyde (ex. FeO(OH), ZrO₂, TiO₂)." },
+
+      // =========================================================================
+      // NIVEAU 3 (101 à 150) : CALCULS, FORMULES, MISE EN FORME & PROCÉDÉS
+      // =========================================================================
+      { id: 101, lvl: 3, cat: "Calculs", q: "Quelle est la formule du taux d'hydrolyse h en voie polymérique ?", a: "h = n(H₂O) / n(M(OR)ₙ) (rapport molaire entre l'eau ajoutée et le précurseur alcoxyde)." },
+      { id: 102, lvl: 3, cat: "Calculs", q: "Exercice type partiel : On dissout Ce(OiPr)₄ (M = 376,46 g/mol) à 1 mol/L dans 100 mL d'isopropanol. Quel volume d'eau faut-il pour h = 10 ?", a: "n(Ce) = 1 × 0,100 = 0,10 mol. Pour h = 10, n(H₂O) = 10 × 0,10 = 1,0 mol, soit m(H₂O) = 18 g → V(H₂O) = 18 mL." },
+      { id: 103, lvl: 3, cat: "Calculs", q: "Dans le calcul précédent (Ce(OiPr)₄ à 1 mol/L dans 100 mL), à quoi sert la masse molaire M = 376,46 g/mol ?", a: "C'est un leurre (donnée superflue) puisque la concentration molaire (1 mol/L) et le volume (100 mL) donnent directement n(Ce) = 0,10 mol !" },
+      { id: 104, lvl: 3, cat: "Calculs", q: "Quel volume d'eau faudrait-il ajouter à 0,25 mol de Ti(OEt)₄ pour obtenir un taux d'hydrolyse stœchiométrique complet h = 4 ?", a: "n(H₂O) = 4 × 0,25 = 1,0 mol → m(H₂O) = 18 g → V(H₂O) = 18 mL." },
+      { id: 105, lvl: 3, cat: "Calculs", q: "Que se passe-t-il si l'on réalise une synthèse sol-gel avec un très fort taux d'hydrolyse (ex. h = 100) ?", a: "Les cinétiques d'hydrolyse et de condensation sont très rapides et l'on obtient facilement un précipité." },
+      { id: 106, lvl: 3, cat: "Calculs", q: "Écris la formule de l'électronégativité moyenne χ d'un édifice de charge globale z.", a: "χ = ( Σ√χᵢ* + 1,36 · z ) / Σ(1 / √χᵢ*)." },
+      { id: 107, lvl: 3, cat: "Calculs", q: "Écris la formule de la charge partielle δᵢ d'un atome i connaissant χ et χᵢ*.", a: "δᵢ = (χ − χᵢ*) / (1,36 · √χᵢ*), avec la vérification Σ δᵢ = z." },
+      { id: 108, lvl: 3, cat: "Calculs", q: "Quelle est la relation entre le degré d'oxydation de M et la charge partielle δ(H₂O) dans les hydroxydes M(OH)z ?", a: "Plus le degré d'oxydation z du métal est élevé, plus δ(H₂O) augmente et devient positif, rendant l'hydroxyde instable vis-à-vis de la déshydratation en oxyde." },
+      { id: 109, lvl: 3, cat: "Monolithes", q: "Quel est le principal défi technique lors de l'élaboration de monolithes sol-gel ?", a: "Minimiser les contraintes mécaniques dues au retrait volumique et aux forces capillaires lors de l'évacuation du solvant afin d'éviter la fissuration et l'effondrement des pores." },
+      { id: 110, lvl: 3, cat: "Séchage", q: "Pourquoi le séchage classique d'un gel conduit-il à un xérogel dense et souvent fissuré ?", a: "Parce que le passage liquide → gaz crée des ménisques dans les nanopores générant de fortes forces capillaires qui écrasent le réseau solide." },
+      { id: 111, lvl: 3, cat: "Séchage", q: "Comment le séchage supercritique permet-il d'obtenir un aérogel sans fissuration ni effondrement ?", a: "En contournant le point critique (ex. CO₂ à T > 31 °C, P ≈ 85 bar), on élimine l'interface liquide-vapeur : la tension superficielle et les forces capillaires sont nulles." },
+      { id: 112, lvl: 3, cat: "Aérogels", q: "Quelles sont les propriétés physiques remarquables d'un aérogel de silice ?", a: "Porosité ~99 % (pores 100–500 Å), densité ~3 kg/m³ (1000× plus léger que le verre), transparent dans le visible, opaque dans l'IR, isolant thermique extrême (-270 °C à 650 °C)." },
+      { id: 113, lvl: 3, cat: "Aérogels", q: "Quelle mission spatiale célèbre a utilisé des blocs d'aérogel de silice et dans quel but ?", a: "La sonde Stardust (NASA), pour capturer intactes des poussières de comète à très haute vitesse sans les vaporiser." },
+      { id: 114, lvl: 3, cat: "Poudres", q: "Quelles sont les 5 qualités optimales recherchées pour une poudre céramique élaborée par chimie douce ?", a: "1) Taille et forme contrôlées ; 2) Répartition granulométrique étroite ; 3) Faible taux d'impuretés ; 4) Phase cristalline définie ; 5) Forte réactivité au frittage (grande surface spécifique)." },
+      { id: 115, lvl: 3, cat: "Poudres", q: "Quels sont les deux principaux inconvénients industriels des poudres synthétisées par voie sol-gel ?", a: "Le coût élevé des précurseurs (notamment les alcoxydes) et le temps de synthèse parfois long." },
+      { id: 116, lvl: 3, cat: "Fibres", q: "Comment fabrique-t-on des fibres inorganiques par voie sol-gel ?", a: "Par filage ou étirage d'un sol de viscosité adéquate, ou par extrusion d'un gel, suivis d'un traitement thermique de densification à basse température." },
+      { id: 117, lvl: 3, cat: "Fibres", q: "Quelle est la composition des fibres réfractaires SAFFIL et jusqu'à quelle température sont-elles stables ?", a: "95 % Al₂O₃ + 5 % SiO₂, stables jusqu'à 1750 °C (obtenues par extrusion d'une solution épaisse de sels d'aluminium)." },
+      { id: 118, lvl: 3, cat: "Mise en forme", q: "Quelles techniques utilise-t-on pour mettre en forme des tubes céramiques ou des supports plans épais ?", a: "L'extrusion pour les tubes (mono- ou multicanaux) et le calandrage (ou tape casting) pour les supports plans." },
+      { id: 119, lvl: 3, cat: "Films minces", q: "Quelle est l'épaisseur typique des films minces déposés par voie sol-gel ?", a: "De quelques nanomètres (nm) à quelques micromètres (μm)." },
+      { id: 120, lvl: 3, cat: "Films minces", q: "Décris le principe du dip-coating (trempage) et son domaine d'application privilégié.", a: "Immersion puis retrait à vitesse contrôlée d'un substrat dans un sol stable, suivi du séchage en xérogel. Idéal pour recouvrir de grandes surfaces (ex. vitrages industriels, CEA Le Ripault)." },
+      { id: 121, lvl: 3, cat: "Films minces", q: "Décris le principe du spin-coating (centrifugation) et ses limites géométriques.", a: "Dépôt d'une goutte de sol sur un substrat mis en rotation rapide : étalement centrifuge, évaporation et formation d'un film très uniforme. Limité aux substrats plans de petite surface." },
+      { id: 122, lvl: 3, cat: "Films minces", q: "Quels sont les avantages du spray-coating (pulvérisation) ?", a: "Permet le traitement rapide, simple et homogène de grandes surfaces (verre, métal, plastique) avec de faibles épaisseurs à partir d'un sol." },
+      { id: 123, lvl: 3, cat: "Électrochromisme", q: "Écris la réaction réversible d'un vitrage électrochrome à base d'oxyde de tungstène WO₃.", a: "WO₃ (incolore) + x Li⁺ + x e⁻ ⇌ LiₓWO₃ (bleu), par transfert de charge entre états localisés W⁶⁺ et W⁵⁺ (formation d'un bronze de tungstène)." },
+      { id: 124, lvl: 3, cat: "Membranes", q: "Comment est structurée une membrane céramique de filtration asymétrique ?", a: "Par empilement de couches de porosité décroissante : Support macroporeux (extrusion/frittage) → couche de Microfiltration (MF) → couches d'Ultrafiltration (UF) et Nanofiltration (NF) par voie sol-gel." },
+      { id: 125, lvl: 3, cat: "Membranes", q: "Quels sont les diamètres de pores et pressions de travail des membranes d'UF/MF vs Nanofiltration (NF) ?", a: "MF/UF : pores de 2 à 100 nm, pression 1 à 10 bar (macromolécules). NF : pores de 0,5 à 2 nm, pression 5 à 20 bar (micromolécules 300–1000 D et ions multivalents)." },
+      { id: 126, lvl: 3, cat: "Membranes", q: "Cite deux oxydes utilisés pour élaborer des couches minces de nanofiltration par peptisation sol-gel.", a: "HfO₂ (seuil de coupure 420 D, pores 1,4 nm) et Al₂O₃ / boehmite AlO(OH) (seuil de coupure 375 D, pores ~1 nm)." },
+      { id: 127, lvl: 3, cat: "Hybrides", q: "Comment synthétise-t-on chimiquement un matériau hybride organique-inorganique par voie P.E.M. ?", a: "Par co-condensation d'alcoxysilanes fonctionnalisés (RO)₃Si–X (où X est un groupement organique ou polymérisable) ou par incorporation de molécules/polymères organiques dans le gel." },
+      { id: 128, lvl: 3, cat: "Hybrides", q: "Par quelles voies de synthèse peut-on obtenir des matériaux hybrides organiques-inorganiques ?", a: "Par TOUS les modes de synthèse de chimie douce (voie PEM, voie DSC, intercalation et synthèse hydrothermale)." },
+      { id: 129, lvl: 3, cat: "Biomatériaux", q: "Donne deux exemples d'applications biomédicales ou cosmétiques du procédé sol-gel.", a: "1) Capsules creuses de silice encapsulant des filtres anti-UV pour crèmes solaires (Sol-Gel Technologies) ; 2) Nanoparticules thérapeutiques anti-cancer (Nanobiotix) et verres bioactifs pour os/dents." },
+      { id: 130, lvl: 3, cat: "Intercalation", q: "Quels sont les deux grands types structuraux de matrices hôtes bidimensionnelles/unidimensionnelles pour l'intercalation ?", a: "Les matrices de polyèdres en COUCHES / feuillets (ex. graphite, silicates, dichalcogénures) et les matrices en FIBRES ou type nid d'abeille." },
+      { id: 131, lvl: 3, cat: "Intercalation", q: "Par quelles méthodes peut-on intercaler des espèces ioniques dans une matrice hôte ?", a: "1) À partir de solutions (ex. dans NH₄OH) ; 2) Par réactions organométalliques ; 3) Par procédés électrochimiques." },
+      { id: 132, lvl: 3, cat: "Intercalation", q: "Par quelles méthodes peut-on intercaler des espèces moléculaires neutres dans une matrice hôte ?", a: "1) Réaction directe d'un gaz sur la matrice ; 2) Réaction en solution (ex. benzène) ; 3) Méthodes électrolytiques." },
+      { id: 133, lvl: 3, cat: "Batteries Li-ion", q: "Écris les demi-réactions aux électrodes et le bilan global lors de la DÉCHARGE d'une batterie Li-ion (graphite / LiCoO₂).", a: "Anode (-) oxydation : LiC₆ → x Li⁺ + x C₆ + e⁻. Cathode (+) réduction : Li₁₋ₓCoO₂ + x Li⁺ + x e⁻ → LiCoO₂. Bilan réversible : LiC₆ + CoO₂ ⇌ C₆ + LiCoO₂." },
+      { id: 134, lvl: 3, cat: "Hydrothermale", q: "Quels sont les avantages d'une synthèse hydrothermale en termes de qualité du matériau ?", a: "Très bonne cristallinité directe, grande pureté chimique, très bonne homogénéité granulométrique et grande réactivité au frittage." },
+      { id: 135, lvl: 3, cat: "Hydrothermale", q: "Quels sont les avantages d'une synthèse hydrothermale en termes de procédé ?", a: "Faible température (max 350 °C), PAS d'étape de calcination nécessaire, et PAS de broyage (donc pas de pollution des poudres)." },
+      { id: 136, lvl: 3, cat: "Hydrothermale", q: "Quels types de matériaux peut-on synthétiser par voie hydrothermale ?", a: "Oxydes métalliques purs (ZrO₂), oxydes mixtes (BaTiO₃, PbTiO₃), zéolithes, fluorures, sulfures et nanotubes de carbone." },
+      { id: 137, lvl: 3, cat: "Hydrothermale", q: "Quels paramètres expérimentaux contrôlent la taille, la morphologie et la phase cristalline en synthèse hydrothermale ?", a: "La température, le temps de réaction, la pression autogène, le pH du milieu et la nature chimique des précurseurs." },
+      { id: 138, lvl: 3, cat: "Hydrothermale", q: "Dans la synthèse hydrothermale de PbTiO₃ (à partir d'acétate de Pb et TiO₂), quel paramètre contrôle le passage de la phase amorphe à la phase cristallisée ?", a: "Le pH et la température (à T fixée, un pH basique > 7 et une température suffisante favorisent PbTiO₃ cristallisé pur)." },
+      { id: 139, lvl: 3, cat: "Conducteurs ioniques", q: "Quel matériau conducteur ionique élaboré par voie sol-gel est cité dans le cours pour les électrolytes solides ?", a: "L'alumine bêta : β-Al₂O₃ (conductrice d'ions Na⁺, K⁺...)." },
+      { id: 140, lvl: 3, cat: "Séchage", q: "Comment obtenir un xérogel monolithique transparent sans fissures sans passer par le séchage supercritique ?", a: "Par évaporation très lente en utilisant un solvant à haut point d'ébullition (DCCA) ou des additifs chimiques (tensioactifs, hydrophobation de surface) pour réduire les contraintes capillaires." },
+      { id: 141, lvl: 3, cat: "Alcoxydes", q: "Comment s'écrit l'équation bilan globale de la conversion complète du TEOS Si(OEt)₄ en silice SiO₂ ?", a: "Si(OEt)₄ + 2 H₂O → SiO₂ + 4 EtOH (en passant par l'intermédiaire Si(OH)₄ formé avec 4 H₂O qui libère ensuite 2 H₂O par condensation)." },
+      { id: 142, lvl: 3, cat: "Alcoxydes", q: "Qu'est-ce qu'un alcoxyde bimétallique (double cation alkoxide) et quel est son intérêt ?", a: "Un précurseur contenant déjà deux métaux dans la stœchiométrie désirée (ex. Mg[Al(OiPr)₄]₂ pour le spinelle MgAl₂O₄), assurant une homogénéité atomique parfaite à basse température." },
+      { id: 143, lvl: 3, cat: "Membranes", q: "Pourquoi utilise-t-on un liant organique comme l'APV (alcool polyvinylique) lors de la préparation d'une couche mince membranaire par voie colloïdale ?", a: "Pour ajuster la viscosité du sol lors du dépôt et éviter l'apparition de fissures lors du séchage avant le frittage à ~450 °C." },
+      { id: 144, lvl: 3, cat: "Hydrolyse Al", q: "Dans la chaîne réactionnelle complexe de Al(OR)₃ vers (Al-O-Al)₃, quelles sont les deux réactions élémentaires qui s'enchaînent en parallèle ?", a: "L'hydrolyse (remplacement d'un -OR par -OH) et la condensation (formation d'un pont Al-O-Al)." },
+      { id: 145, lvl: 3, cat: "Solvatation", q: "Comment s'orientent les molécules d'eau autour d'un cation Na⁺ lors de la solvatation ?", a: "L'atome d'oxygène porteur de la charge partielle négative (δ⁻) s'oriente vers le cation Na⁺, tandis que les hydrogènes (δ⁺) pointent vers l'extérieur." },
+      { id: 146, lvl: 3, cat: "Peptisation", q: "Comment peptise-t-on un précipité d'oxyde hydraté dont le PCN est égal à 9 (ex. Al₂O₃) ?", a: "En acidifiant la solution (pH < 9, par exemple avec HNO₃) : les protons H₃O⁺ s'adsorbent, chargeant positivement la surface des particules qui se repoussent alors mutuellement." },
+      { id: 147, lvl: 3, cat: "Hydrothermale", q: "Quelle est la différence terminologique entre synthèse hydrothermale et synthèse solvothermale ?", a: "Hydrothermale = le solvant sous pression est l'eau. Solvothermale = le solvant sous pression est un solvant non aqueux (alcool, solvant organique)." },
+      { id: 148, lvl: 3, cat: "Poudres", q: "Quel est l'effet de l'acide citrique vs l'acide tartrique (rapport molaire acide/Y = 2) lors de la synthèse sol-gel d'oxyde d'yttrium Y₂O₃ ?", a: "Les deux agissent comme chélatants contrôlant la cinétique, mais l'acide citrique donne une poudre de morphologie « éponge » tandis que l'acide tartrique donne une poudre « sable fin »." },
+      { id: 149, lvl: 3, cat: "Films minces", q: "Dans quel état (sol ou gel) doit se trouver la solution avant de réaliser un dip-coating ou un spin-coating ?", a: "À l'état de SOL fluide et stable (la gélification se produit ensuite sur le substrat lors de l'évaporation du solvant)." },
+      { id: 150, lvl: 3, cat: "Récapitulatif", q: "Quel est le point commun fondamental entre toutes les voies de chimie douce ?", a: "L'élaboration de matériaux inorganiques ou hybrides à basse température (< 300–350 °C) à partir de précurseurs moléculaires ou colloïdaux, gouvernée par la cinétique chimique." },
+
+      // =========================================================================
+      // NIVEAU 4 (151 à 200) : PIÈGES DE PARTIELS ENSCM & CAS LIMITES (20/20)
+      // =========================================================================
+      { id: 151, lvl: 4, cat: "Piège Annale 2017", q: "VRAI ou FAUX : « Dans un sol instable, le mouvement brownien des particules est plus important que le phénomène de gravitation. »", a: "FAUX ! C'est l'inverse : dans un sol STABLE, mouvement brownien > gravitation. Dans un sol instable (précipité), gravitation > mouvement brownien." },
+      { id: 152, lvl: 4, cat: "Piège Annale 2017", q: "VRAI ou FAUX : « Un gel chimique est thixotrope. »", a: "FAUX ! Seul un gel PHYSIQUE (interactions faibles de Van der Waals) est thixotrope et réversible. Un gel chimique (liaisons covalentes) est irréversible." },
+      { id: 153, lvl: 4, cat: "Piège Annale 2017", q: "VRAI ou FAUX : « Un gel physique est maintenu par des interactions de forte énergie. »", a: "FAUX ! Il est maintenu par des interactions de FAIBLE énergie (Van der Waals)." },
+      { id: 154, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « La peptisation correspond à l'ajout de charges de surface permettant aux particules de s'agglomérer entre elles. »", a: "FAUX ! La peptisation génère des forces de RÉPULSION électrostatique entre particules pour disperser un précipité et obtenir un sol colloïdal STABLE." },
+      { id: 155, lvl: 4, cat: "Piège Annale 2016", q: "VRAI ou FAUX : « Le point isoélectrique est atteint lors du phénomène de peptisation. »", a: "FAUX ! Au point isoélectrique (PIE), la charge nette est nulle (ζ = 0) et le sol FLOCULE (agrégation maximale). La peptisation éloigne au contraire du PIE." },
+      { id: 156, lvl: 4, cat: "Piège Annale 2017", q: "VRAI ou FAUX : « Le point isoélectrique est caractéristique d'une faible agrégation des particules dans un sol. »", a: "FAUX ! Il est caractéristique d'une FORTE agrégation (floculation) des particules, rendant la gélification impossible." },
+      { id: 157, lvl: 4, cat: "Piège Annale 2017", q: "VRAI ou FAUX : « Le point de charge nulle (PCN) est caractéristique d'une espèce solvatée complexe sous forme AQUO. »", a: "FAUX ! Le PCN est caractéristique d'une espèce solvatée complexe sous forme NEUTRE (ex. [Al(OH₂)₃(OH)₃]⁰)." },
+      { id: 158, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Le PCN de la silice colloïdale étant d'environ 3, à pH = 1 en solution aqueuse, les particules sont chargées négativement. »", a: "FAUX ! Puisque pH (1) < PCN (3), la surface est protonée (Si-OH₂⁺) : les particules sont donc chargées POSITIVEMENT !" },
+      { id: 159, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Les réactions de condensation en milieu aqueux nécessitent la présence d'espèces OXO (ou AQUO) en solution. »", a: "FAUX ! Elles nécessitent obligatoirement la présence de groupements HYDROXO (-OH) en solution." },
+      { id: 160, lvl: 4, cat: "Piège Annale 2016", q: "VRAI ou FAUX : « Les processus d'hydrolyse/condensation en milieu aqueux font intervenir uniquement l'olation (ou uniquement l'oxolation). »", a: "FAUX ! Ils conduisent à la formation de ponts OL (par olation) ET de ponts OXO (par oxolation)." },
+      { id: 161, lvl: 4, cat: "Piège Annale 2016", q: "Dans la synthèse de Y₂O₃ à partir de nitrate d'yttrium Y(NO₃)₃·6H₂O et d'acide citrique ou tartrique, de quelle voie s'agit-il ?", a: "De la voie Polymérisation d'Entités Moléculaires (P.E.M.), et non de la voie colloïdale DSC ni solvothermale." },
+      { id: 162, lvl: 4, cat: "Piège Annale 2016", q: "VRAI ou FAUX : « Lors de la synthèse de Y₂O₃, l'acide tartrique permet de catalyser les réactions de condensation. »", a: "FAUX ! L'acide tartrique (tout comme l'acide citrique) est un AGENT CHÉLATANT qui permet de contrôler (ralentir) la cinétique de réaction sol-gel." },
+      { id: 163, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Le rôle d'un catalyseur est de ralentir les cinétiques d'hydrolyse/condensation et il n'a aucun effet sur le temps de gel. »", a: "FAUX ! Un catalyseur ACCÉLÈRE les cinétiques et DIMINUE le temps de gel t_g. C'est l'agent chélatant qui ralentit les cinétiques." },
+      { id: 164, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Par catalyse acide (voie PEM), on obtient des matériaux très ramifiés et sphériques car la condensation est plus rapide que l'hydrolyse. »", a: "FAUX ! En catalyse ACIDE, l'HYDROLYSE est plus rapide que la condensation → matériaux faiblement réticulés et plutôt LINÉAIRES (microporeux)." },
+      { id: 165, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Par catalyse basique (voie PEM), on obtient des polymères enchevêtrés et des gels microporeux. »", a: "FAUX ! En catalyse BASIQUE, la condensation est favorisée → espèces très ramifiées, nanoparticules SPHÉRIQUES denses et gels MÉSOPOREUX (> 20 Å)." },
+      { id: 166, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Les matériaux solides issus des voies sol-gel classiques (DSC et PEM) sont très cristallins et ne nécessitent pas de calcination. »", a: "FAUX ! Ils sont PEU cristallins (amorphes) et nécessitent une étape de CALCINATION supplémentaire." },
+      { id: 167, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Les matériaux solides issus d'une synthèse hydrothermale sont peu cristallins et nécessitent une calcination supplémentaire. »", a: "FAUX ! La synthèse hydrothermale donne directement des matériaux de FORTE CRISTALLINITÉ sans étape de calcination." },
+      { id: 168, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Lors d'une synthèse hydrothermale, la température et le temps de réaction n'ont aucune influence sur la taille et la morphologie des particules. »", a: "FAUX ! La température, le temps, le pH et les précurseurs influencent directement la taille, la morphologie et la phase cristalline obtenues." },
+      { id: 169, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Un xérogel est obtenu par séchage dans des conditions supercritiques et possède une structure très poreuse et légère. »", a: "FAUX ! Cette définition est celle de l'AÉROGEL. Le xérogel est obtenu par évaporation lente à P atmosphérique et est dense/peu poreux." },
+      { id: 170, lvl: 4, cat: "Piège Annale 2017", q: "VRAI ou FAUX : « Pour obtenir des xérogels sans fissures, il faut faire un séchage très rapide dans un four. »", a: "FAUX ! Un séchage rapide crée d'énormes gradients de pression capillaire qui fissurent le monolithe ; il faut une évaporation très lente (ou un solvant à haut point d'ébullition)." },
+      { id: 171, lvl: 4, cat: "Piège Annale 2016", q: "VRAI ou FAUX : « Les matériaux sous forme de poudres ne peuvent être obtenus qu'à partir de sols (ou qu'à partir de gels). »", a: "FAUX ! Les poudres peuvent être obtenues à partir d'un sol OU d'un gel (par séchage et broyage), mais aussi à partir d'un monolithe pour obtenir des matériaux denses." },
+      { id: 172, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Le spin-coating est la technique la mieux adaptée pour recouvrir de grandes surfaces de vitrages. »", a: "FAUX ! Le spin-coating est limité aux petits substrats plans. Pour les grandes surfaces (vitrages), on utilise le DIP-COATING (trempage) ou le SPRAY-COATING à partir d'un sol." },
+      { id: 173, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Le spray-coating d'un GEL est la technique idéale pour obtenir des films minces homogènes. »", a: "FAUX ! Le spray-coating (comme le dip-coating) s'effectue à partir d'un SOL liquide et non d'un gel déjà figé." },
+      { id: 174, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « L'intercalation d'entités ioniques ou moléculaires dans une matrice hôte (couches ou nid d'abeille) est un phénomène irréversible. »", a: "FAUX ! L'INTERCALATION est un phénomène RÉVERSIBLE (grâce aux liaisons faibles). C'est l'INSERTION qui est irréversible." },
+      { id: 175, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Les matériaux hybrides ne peuvent être obtenus que par la voie PEM et l'intercalation. »", a: "FAUX ! Les matériaux hybrides peuvent être obtenus par TOUS les modes de synthèse de chimie douce (PEM, DSC, intercalation et synthèse hydrothermale)." },
+      { id: 176, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « La réactivité des alcoxydes métalliques est identique pour tous les alcoxydes utilisés en chimie douce. »", a: "FAUX ! Elle varie énormément (facteur 10⁵ entre Ti et Si) selon la charge partielle δ(M), la coordinance maximale N et l'encombrement stérique." },
+      { id: 177, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Il n'existe aucune relation entre la mobilité électrophorétique et le potentiel zêta ou le point isoélectrique. »", a: "FAUX ! La relation de Smoluchowski (μₑ = ζ·ε / η) relie directement μₑ au potentiel zêta ζ, et au PIE on a μₑ = 0 et ζ = 0." },
+      { id: 178, lvl: 4, cat: "Piège Annale 2016/17", q: "VRAI ou FAUX : « Lorsqu'on effectue une synthèse sol-gel avec un taux d'hydrolyse h = 100, les cinétiques sont très lentes. »", a: "FAUX ! Avec un tel excès d'eau (h = 100), les cinétiques d'hydrolyse/condensation sont TRÈS RAPIDES et conduisent facilement à un précipité." },
+      { id: 179, lvl: 4, cat: "Piège Annale 2016", q: "VRAI ou FAUX : « Il n'est pas possible de contrôler la cinétique de formation d'un gel en jouant sur la température ou le taux d'hydrolyse. »", a: "FAUX ! On contrôle la cinétique de gélification via le taux d'hydrolyse h, la température, la dilution, le pH, les catalyseurs et les agents chélatants." },
+      { id: 180, lvl: 4, cat: "Cas limite", q: "Pourquoi un précurseur comme Fe(OH)₃ ne reste-t-il pas sous forme d'hydroxyde pur en solution alors que Mn(OH)₂ est stable ?", a: "D'après le modèle des charges partielles, δ(H₂O) = +0,07 > 0 dans Fe(OH)₃ (instable → forme FeO(OH) ou Fe₂O₃), alors que δ(H₂O) = -0,06 < 0 dans Mn(OH)₂ (stable)." },
+      { id: 181, lvl: 4, cat: "Cas limite", q: "Pourquoi Si(OEt)₄ est-il beaucoup moins réactif vis-à-vis de l'eau que Zr(OEt)₄ ?", a: "Pour deux raisons cumulées : 1) δ(Si) = +0,32 est beaucoup plus faible que δ(Zr) = +0,65 ; 2) Si est déjà à sa coordinance maximale (N = 4), alors que Zr (valence 4) a une coordinance max N = 7 (insaturation forte)." },
+      { id: 182, lvl: 4, cat: "Cas limite", q: "Quelle différence fondamentale sépare la catalyse par HCl et la catalyse par HF sur Si(OEt)₄ ?", a: "HCl agit uniquement par protonation (catalyse acide classique, t_g = 92 h), tandis que HF apporte en plus l'ion nucléophile F⁻ qui coordonne le silicium et accélère drastiquement condensation et hydrolyse (t_g = 12 h)." },
+      { id: 183, lvl: 4, cat: "Cas limite", q: "Pourquoi ajoute-t-on de l'éthanol (co-solvant) lors de l'hydrolyse de Si(OEt)₄ avec de l'eau ?", a: "Parce que Si(OEt)₄ et l'eau sont non miscibles ! L'éthanol sert d'agent homogénéisant (co-solvant) permettant le contact moléculaire entre l'alcoxyde et l'eau." },
+      { id: 184, lvl: 4, cat: "Cas limite", q: "À quoi correspond le temps de gel t_g d'un point de vue structural (percolation) ?", a: "C'est l'instant précis où un amas polymérique ou colloïdal continu traverse tout le volume du récipient (seuil de percolation), faisant diverger la viscosité vers l'infini." },
+      { id: 185, lvl: 4, cat: "Cas limite", q: "Pourquoi la polycondensation continue-t-elle encore après le point de gel t_g (phase de vieillissement) ?", a: "Parce qu'au point de gel t_g, tous les groupements -OH et -OR n'ont pas encore réagi : de nombreux oligomères libres continuent de se greffer sur le réseau 3D, renforçant sa rigidité." },
+      { id: 186, lvl: 4, cat: "Cas limite", q: "Dans une membrane céramique de nanofiltration, quels deux mécanismes assurent la séparation des espèces ?", a: "1) L'effet tamis (exclusion stérique par taille des pores de 0,5 à 2 nm) ; 2) Les interactions électrostatiques de surface (effet Donnan entre les ions multivalents et la charge de surface de l'oxyde)." },
+      { id: 187, lvl: 4, cat: "Cas limite", q: "Pourquoi la liaison de deux polyèdres de coordination par une FACE (3-μ₂-OH) est-elle beaucoup plus rare que par un sommet (μ₂-OH) ?", a: "Parce que le partage d'une face rapproche considérablement les deux cations centraux Mᶻ⁺, engendrant une très forte répulsion électrostatique cation-cation." },
+      { id: 188, lvl: 4, cat: "Cas limite", q: "Quel est l'état d'oxydation du vanadium dans l'orthovanadate VO₄³⁻ et dans le décavanadate [H₂V₁₀O₂₈]⁴⁻ ?", a: "Il reste inchangé : degré d'oxydation +V (V⁵⁺) ! L'acidification provoque une condensation par oxolation sans réaction d'oxydoréduction." },
+      { id: 189, lvl: 4, cat: "Cas limite", q: "Quelle est la coordinance du vanadium V(V) en milieu très basique (VO₄³⁻) vs en milieu acide ([H₂V₁₀O₂₈]⁴⁻) ?", a: "Coordinance 4 (tétraédrique) en milieu basique, passant à la coordinance 6 (octaédrique) en milieu acide par expansion de coordinance lors de l'olation/oxolation." },
+      { id: 190, lvl: 4, cat: "Cas limite", q: "Pourquoi une suspension d'alumine Al₂O₃ (PCN = 9) dans l'eau pure (pH ≈ 7) finit-elle par se charger positivement ?", a: "Parce que le pH de l'eau pure (~7) est inférieur au PCN de Al₂O₃ (9), entraînant la protonation partielle des sites de surface Al-OH en Al-OH₂⁺." },
+      { id: 191, lvl: 4, cat: "Cas limite", q: "Pourquoi une suspension de silice SiO₂ (PCN ≈ 2,5) dans l'eau pure (pH ≈ 7) est-elle chargée négativement ?", a: "Parce que pH (7) > PCN (2,5), entraînant la déprotonation des silanols de surface Si-OH en Si-O⁻." },
+      { id: 192, lvl: 4, cat: "Cas limite", q: "Que se passe-t-il si l'on mélange un sol de silice (PCN = 2,5) et un sol d'alumine (PCN = 9) à pH = 5 ?", a: "À pH = 5 : SiO₂ est chargée négativement (5 > 2,5) tandis que Al₂O₃ est chargée positivement (5 < 9) → attraction électrostatique et hétérocoagulation immédiate !" },
+      { id: 193, lvl: 4, cat: "Cas limite", q: "Dans la relation de Smoluchowski μₑ = (ζ·ε)/η, que se passe-t-il si le potentiel zêta est élevé en valeur absolue (|ζ| > 30 mV) ?", a: "Les répulsions électrostatiques entre particules colloïdales sont intenses : le sol est électrostatiquement STABLE (pas de floculation)." },
+      { id: 194, lvl: 4, cat: "Cas limite", q: "Pourquoi les aérogels sont-ils d'excellents isolants thermiques malgré leur transparence dans le visible ?", a: "Leur porosité nanométrique (99 % d'air piégé dans des pores < libre parcours moyen des molécules de gaz) bloque la convection et la conduction gazeuse, tout en absorbant le rayonnement infrarouge." },
+      { id: 195, lvl: 4, cat: "Cas limite", q: "Lors d'un séchage au CO₂ supercritique, pourquoi lave-t-on d'abord le gel humide à l'éthanol avant d'injecter le CO₂ ?", a: "Parce que l'eau n'est pas miscible avec le CO₂ liquide/supercritique ! L'éthanol joue le rôle de solvant intermédiaire miscible à la fois à l'eau et au CO₂." },
+      { id: 196, lvl: 4, cat: "Cas limite", q: "Quelle est la différence de température de traitement entre la synthèse d'un verre de silice par fusion et par voie sol-gel ?", a: "Par fusion du sable (quartz), il faut atteindre > 1500–1700 °C ; par voie sol-gel (densification d'un xérogel), un verre de silice de haute pureté est obtenu dès ~800–1000 °C." },
+      { id: 197, lvl: 4, cat: "Cas limite", q: "Dans une batterie Li-ion en cours de CHARGE, quel matériau subit une intercalation de Li⁺ et lequel subit une désintercalation ?", a: "Lors de la CHARGE, les ions Li⁺ quittent la cathode LiCoO₂ (désintercalation) et s'intercalent entre les feuillets de graphite à l'anode pour former LiₓC₆." },
+      { id: 198, lvl: 4, cat: "Cas limite", q: "Pourquoi les poudres issues de synthèse hydrothermale présentent-elles une « grande réactivité au frittage » ?", a: "Grâce à leur taille nanométrique/submicronique homogène et à leur grande pureté de surface exempte d'agglomérats durs issus d'un broyage." },
+      { id: 199, lvl: 4, cat: "Cas limite", q: "Quel est l'intérêt majeur des matériaux hybrides organiques-inorganiques de classe II (liaison covalente Si–C) par rapport aux hybrides de classe I (liaisons faibles) ?", a: "La liaison covalente Si–C (non hydrolysable) empêche toute séparation de phase ou lixiviation de la composante organique hors de la matrice minérale." },
+      { id: 200, lvl: 4, cat: "Synthèse Finale", q: "Résume en une phrase la philosophie de la chimie douce pour l'ingénieur matériaux :", a: "Remplacer l'énergie thermique brute des hautes températures par le contrôle cinétique et moléculaire en solution afin d'architecturer des matériaux sur mesure à basse température." }
+    ];
+
+    // État de l'application
+    let state = {
+      currentTab: 'fiche',
+      levelFilter: 'all',
+      deckIndices: FLASHCARDS.map((_, idx) => idx),
+      currentPos: 0,
+      isFlipped: false,
+      isListView: false,
+      progress: {} // { [id]: 'mastered' | 'review' }
+    };
+
+    // Chargement de la sauvegarde locale
+    try {
+      const saved = localStorage.getItem('enscm_chimie_douce_progress');
+      if (saved) state.progress = JSON.parse(saved);
+    } catch (e) {
+      console.warn('LocalStorage indisponible', e);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('enscm_chimie_douce_progress', JSON.stringify(state.progress));
+      } catch (e) {}
+    }
+
+    // Thème sombre / clair
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // Changement d'onglet principal (Fiche vs Flashcards)
+    function switchMainTab(tab) {
+      state.currentTab = tab;
+      const viewFiche = document.getElementById('view-fiche');
+      const viewFc = document.getElementById('view-flashcards');
+      const btnFiche = document.getElementById('tab-fiche');
+      const btnFc = document.getElementById('tab-flashcards');
+
+      const activeClass = ['bg-white', 'dark:bg-slate-900', 'text-teal-700', 'dark:text-teal-400', 'shadow-sm'];
+      const inactiveClass = ['text-slate-600', 'dark:text-slate-300'];
+
+      if (tab === 'fiche') {
+        viewFiche.classList.remove('hidden');
+        viewFc.classList.add('hidden');
+        btnFiche.classList.add(...activeClass);
+        btnFiche.classList.remove(...inactiveClass);
+        btnFc.classList.remove(...activeClass);
+        btnFc.classList.add(...inactiveClass);
+      } else {
+        viewFiche.classList.add('hidden');
+        viewFc.classList.remove('hidden');
+        btnFc.classList.add(...activeClass);
+        btnFc.classList.remove(...inactiveClass);
+        btnFiche.classList.remove(...activeClass);
+        btnFiche.classList.add(...inactiveClass);
+        updateStats();
+        renderCard();
+      }
+    }
+
+    // Filtrage textuel de la fiche de révision
+    function filterFiche(query) {
+      const q = query.trim().toLowerCase();
+      const blocks = document.querySelectorAll('.fiche-block');
+      blocks.forEach(block => {
+        if (!q || block.textContent.toLowerCase().includes(q)) {
+          block.classList.remove('hidden');
+        } else {
+          block.classList.add('hidden');
+        }
+      });
+    }
+
+    // Gestion du deck de flashcards
+    function setLevelFilter(lvl) {
+      state.levelFilter = lvl;
+      state.isFlipped = false;
+
+      // Mise à jour visuelle des boutons de filtre
+      document.querySelectorAll('.lvl-btn').forEach(btn => {
+        if (btn.dataset.lvl === lvl) {
+          btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+          if (btn.dataset.lvl !== 'review') {
+            btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          }
+        }
+      });
+
+      rebuildDeck();
+    }
+
+    function rebuildDeck() {
+      let indices = [];
+      FLASHCARDS.forEach((card, idx) => {
+        if (state.levelFilter === 'all') {
+          indices.push(idx);
+        } else if (state.levelFilter === 'review') {
+          if (state.progress[card.id] === 'review') indices.push(idx);
+        } else {
+          if (String(card.lvl) === state.levelFilter) indices.push(idx);
+        }
+      });
+
+      state.deckIndices = indices;
+      state.currentPos = 0;
+      state.isFlipped = false;
+      renderCard();
+      if (state.isListView) renderFullList();
+    }
+
+    function shuffleDeck() {
+      for (let i = state.deckIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.deckIndices[i], state.deckIndices[j]] = [state.deckIndices[j], state.deckIndices[i]];
+      }
+      state.currentPos = 0;
+      state.isFlipped = false;
+      renderCard();
+      if (state.isListView) renderFullList();
+    }
+
+    function renderCard() {
+      const cardInner = document.getElementById('fc-card-inner');
+      cardInner.classList.remove('rotate-y-180');
+      state.isFlipped = false;
+
+      if (state.deckIndices.length === 0) {
+        document.getElementById('fc-counter').textContent = '0 carte dans ce filtre';
+        document.getElementById('fc-badge').textContent = 'Aucune carte';
+        document.getElementById('fc-id-recto').textContent = '—';
+        document.getElementById('fc-id-verso').textContent = '—';
+        document.getElementById('fc-question').textContent = 'Aucune carte à revoir dans cette sélection !';
+        document.getElementById('fc-answer').textContent = 'Sélectionne un autre niveau ou clique sur « Toutes (200) ».';
+        return;
+      }
+
+      const card = FLASHCARDS[state.deckIndices[state.currentPos]];
+      const levelNames = {
+        1: 'Niveau 1 • Fondamentaux',
+        2: 'Niveau 2 • Mécanismes',
+        3: 'Niveau 3 • Calculs & Procédés',
+        4: 'Niveau 4 • Pièges Partiels'
+      };
+      const statusTag = state.progress[card.id] === 'mastered'
+        ? ' • ✅ Maîtrisée'
+        : state.progress[card.id] === 'review'
+          ? ' • 🔁 À revoir'
+          : '';
+
+      document.getElementById('fc-counter').textContent = `Carte ${state.currentPos + 1} / ${state.deckIndices.length}`;
+      document.getElementById('fc-badge').textContent = `${levelNames[card.lvl]} (${card.cat})${statusTag}`;
+      const formattedId = `#${String(card.id).padStart(3, '0')}`;
+      document.getElementById('fc-id-recto').textContent = formattedId;
+      document.getElementById('fc-id-verso').textContent = formattedId;
+      document.getElementById('fc-question').textContent = card.q;
+      document.getElementById('fc-answer').textContent = card.a;
+    }
+
+    function flipCard() {
+      if (state.deckIndices.length === 0) return;
+      state.isFlipped = !state.isFlipped;
+      const cardInner = document.getElementById('fc-card-inner');
+      if (state.isFlipped) {
+        cardInner.classList.add('rotate-y-180');
+      } else {
+        cardInner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function nextCard() {
+      if (state.deckIndices.length === 0) return;
+      state.currentPos = (state.currentPos + 1) % state.deckIndices.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (state.deckIndices.length === 0) return;
+      state.currentPos = (state.currentPos - 1 + state.deckIndices.length) % state.deckIndices.length;
+      renderCard();
+    }
+
+    function markCard(status) {
+      if (state.deckIndices.length === 0) return;
+      const card = FLASHCARDS[state.deckIndices[state.currentPos]];
+      state.progress[card.id] = status;
+      saveProgress();
+      updateStats();
+      nextCard();
+    }
+
+    function updateStats() {
+      let mastered = 0;
+      let review = 0;
+      Object.values(state.progress).forEach(val => {
+        if (val === 'mastered') mastered++;
+        if (val === 'review') review++;
+      });
+      document.getElementById('stat-mastered').textContent = mastered;
+      document.getElementById('stat-review').textContent = review;
+      const pct = Math.round((mastered / FLASHCARDS.length) * 100);
+      document.getElementById('mastery-bar').style.width = `${pct}%`;
+    }
+
+    function resetProgress() {
+      state.progress = {};
+      saveProgress();
+      updateStats();
+      rebuildDeck();
+    }
+
+    function toggleListView() {
+      state.isListView = !state.isListView;
+      const interactiveZone = document.getElementById('fc-interactive-zone');
+      const listZone = document.getElementById('fc-list-zone');
+      const btn = document.getElementById('toggle-list-btn');
+
+      if (state.isListView) {
+        interactiveZone.classList.add('hidden');
+        listZone.classList.remove('hidden');
+        btn.textContent = '🗂️ Mode Carte 3D';
+        renderFullList();
+      } else {
+        interactiveZone.classList.remove('hidden');
+        listZone.classList.add('hidden');
+        btn.textContent = '📋 Liste complète';
+        renderCard();
+      }
+    }
+
+    function renderFullList() {
+      const container = document.getElementById('fc-list-container');
+      const searchInput = document.getElementById('fc-list-search');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      const filtered = state.deckIndices
+        .map(idx => FLASHCARDS[idx])
+        .filter(c => !query || c.q.toLowerCase().includes(query) || c.a.toLowerCase().includes(query) || c.cat.toLowerCase().includes(query));
+
+      document.getElementById('fc-list-count').textContent = `${filtered.length} carte(s) affichée(s)`;
+
+      container.innerHTML = filtered.map(c => {
+        const badgeColor = c.lvl === 1 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+          : c.lvl === 2 ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
+          : c.lvl === 3 ? 'bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300'
+          : 'bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+
+        return `
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-bold text-slate-400">#${String(c.id).padStart(3, '0')}</span>
+              <span class="px-2 py-0.5 rounded-full font-semibold ${badgeColor}">Niv. ${c.lvl} • ${c.cat}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">${c.q}</p>
+            <p class="text-xs sm:text-sm text-teal-800 dark:text-teal-300 bg-teal-50/60 dark:bg-teal-950/40 p-2.5 rounded-xl border border-teal-100 dark:border-teal-900/50">
+              ${c.a}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Navigation au clavier pour les flashcards
+    document.addEventListener('keydown', (e) => {
+      if (state.currentTab !== 'flashcards' || state.isListView) return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStats();
+      renderCard();
+    });
+  </script>
+</body>
+</html>
